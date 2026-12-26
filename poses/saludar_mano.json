@@ -1,0 +1,14 @@
+{
+  "nombre": "saludar_mano",
+  "piezas": {
+    "brazo-der": {
+      "rot": -55
+    },
+    "antebrazo-der": {
+      "rot": -35
+    },
+    "mano-der": {
+      "variante": "abierta"
+    }
+  }
+}

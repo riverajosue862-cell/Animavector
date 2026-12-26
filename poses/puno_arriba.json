@@ -1,0 +1,23 @@
+{
+  "nombre": "puno_arriba",
+  "piezas": {
+    "brazo-izq": {
+      "rot": 115
+    },
+    "antebrazo-izq": {
+      "rot": 15
+    },
+    "mano-izq": {
+      "variante": "puno"
+    },
+    "brazo-der": {
+      "rot": -115
+    },
+    "antebrazo-der": {
+      "rot": -15
+    },
+    "mano-der": {
+      "variante": "puno"
+    }
+  }
+}

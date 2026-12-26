@@ -1,0 +1,23 @@
+# Lo necesario para usar Animavector (probado con Python 3.14):
+#   py -m pip install -r requirements.txt
+#   py -3.11 -m pip install -r requirements-vtracer.txt
+# Lo opcional (redes neuronales, YOLO, videos) está en requirements-opcional.txt.
+
+numpy>=2.4,<3
+opencv-python>=5.1,<6
+scipy>=1.17,<2
+scikit-image>=0.26,<1
+
+# Trazado y dibujo: versión exacta, porque otra puede cambiar los píxeles o los nodos del resultado.
+# Al subir pillow o resvg_py: py pruebas/probar_huellas.py --actualizar
+pillow==12.2.0
+potracer==0.0.4
+resvg_py==0.3.3
+
+# Exportar DXF
+ezdxf>=1.4,<2
+
+# Exportar 3D (GLB, OBJ, STL)
+trimesh>=4.12,<5
+shapely>=2.1,<3
+mapbox_earcut>=2.0,<3

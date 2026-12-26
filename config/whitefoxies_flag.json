@@ -1,0 +1,213 @@
+{
+  "rig": "C:/Users/PC/WhiteFoxies/brand/v2/mascota-sprites/variantes/femenina-local-sin-gorro",
+  "mascara_balon": [
+    [
+      329,
+      220
+    ],
+    [
+      336,
+      209
+    ],
+    [
+      350,
+      199
+    ],
+    [
+      363,
+      193
+    ],
+    [
+      381,
+      192
+    ],
+    [
+      394,
+      195
+    ],
+    [
+      396,
+      204
+    ],
+    [
+      395,
+      217
+    ],
+    [
+      389,
+      229
+    ],
+    [
+      380,
+      239
+    ],
+    [
+      366,
+      250
+    ],
+    [
+      350,
+      260
+    ],
+    [
+      341,
+      255
+    ],
+    [
+      334,
+      242
+    ],
+    [
+      330,
+      230
+    ]
+  ],
+  "secuencias": {
+    "centro": {
+      "ms": 180,
+      "cuadros": [
+        {
+          "angulos": {
+            "torso": -5,
+            "cabeza": 5,
+            "brazo_del": 0,
+            "brazo_tras": 0,
+            "pierna_del": 8,
+            "pierna_tras": -8
+          }
+        },
+        {
+          "angulos": {
+            "torso": -18,
+            "cabeza": 15,
+            "brazo_del": -45,
+            "brazo_tras": 10,
+            "pierna_del": 22,
+            "pierna_tras": -18
+          },
+          "balon": {
+            "posicion": [
+              300,
+              270
+            ]
+          }
+        },
+        {
+          "angulos": {
+            "torso": -20,
+            "cabeza": 18,
+            "brazo_del": -55,
+            "brazo_tras": 10,
+            "pierna_del": 25,
+            "pierna_tras": -20
+          },
+          "balon": {
+            "posicion": [
+              270,
+              290
+            ],
+            "rot": 20
+          }
+        },
+        {
+          "angulos": {
+            "torso": -10,
+            "cabeza": 10,
+            "brazo_del": -35,
+            "brazo_tras": 20,
+            "pierna_del": 20,
+            "pierna_tras": -15
+          },
+          "balon": {
+            "posicion": [
+              225,
+              300
+            ],
+            "rot": 35
+          }
+        }
+      ]
+    },
+    "defensa": {
+      "ms": 250,
+      "cuadros": [
+        {
+          "angulos": {
+            "torso": -12,
+            "cabeza": 10,
+            "brazo_del": 25,
+            "brazo_tras": 25,
+            "pierna_del": 20,
+            "pierna_tras": -20
+          }
+        },
+        {
+          "angulos": {
+            "torso": -15,
+            "cabeza": 12,
+            "brazo_del": 40,
+            "brazo_tras": 30,
+            "pierna_del": 28,
+            "pierna_tras": -25
+          }
+        }
+      ]
+    },
+    "correr": {
+      "ms": 180,
+      "cuadros": [
+        {
+          "fuente": "05_corre-1"
+        },
+        {
+          "fuente": "06_corre-2"
+        }
+      ]
+    },
+    "lanzar": {
+      "ms": 180,
+      "cuadros": [
+        {
+          "fuente": "01_respira"
+        },
+        {
+          "fuente": "07_lanza"
+        }
+      ]
+    },
+    "atrapar": {
+      "ms": 180,
+      "cuadros": [
+        {
+          "fuente": "11_salta"
+        },
+        {
+          "fuente": "10_atrapa"
+        }
+      ]
+    },
+    "quitar_bandera": {
+      "ms": 180,
+      "cuadros": [
+        {
+          "fuente": "08_alcanza-bandera"
+        },
+        {
+          "fuente": "09_quita-bandera"
+        }
+      ]
+    },
+    "festejar": {
+      "ms": 180,
+      "cuadros": [
+        {
+          "fuente": "14_festeja"
+        },
+        {
+          "fuente": "11_salta"
+        }
+      ]
+    }
+  },
+  "alto_referencia": 184
+}

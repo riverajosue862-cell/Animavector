@@ -1,0 +1,11 @@
+{
+  "muestras": 1800,
+  "entrenamiento": 1440,
+  "validacion": 180,
+  "prueba": 180,
+  "epocas": 100,
+  "mae_grados_red": 4.855978012084961,
+  "mae_grados_media": 27.619367599487305,
+  "iou_silueta_prueba": 0.9539364077601343,
+  "alcance": "Transformaciones sinteticas del mismo rig"
+}

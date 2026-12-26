@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+/pruebas/salida_wf/
+/pruebas/salidas/
+/pruebas/fuentes_wf/
+/modelos/*.pt
+/referencias/_videos/
+/referencias/_muestras/
+# salidas de revisión de pruebas (se regeneran; no son datos de prueba)
+/pruebas/flag_*/
+/pruebas/inspeccion_*/
+/pruebas/seguimiento_*/
+/pruebas/kitzu_centro_codex_01/
+/pruebas/salida_centrar_balon/
+/pruebas/brazo_revision_flag.png
+/pruebas/flag_balon_referencia.jpg
+/salida/
+/referencias/
+/experimentos/neural/datos/
+.claude/

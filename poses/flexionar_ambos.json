@@ -1,0 +1,23 @@
+{
+  "nombre": "flexionar_ambos",
+  "piezas": {
+    "brazo-izq": {
+      "rot": 30
+    },
+    "antebrazo-izq": {
+      "rot": 90
+    },
+    "mano-izq": {
+      "variante": "puno"
+    },
+    "brazo-der": {
+      "rot": -30
+    },
+    "antebrazo-der": {
+      "rot": -90
+    },
+    "mano-der": {
+      "variante": "puno"
+    }
+  }
+}

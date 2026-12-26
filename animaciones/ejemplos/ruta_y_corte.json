@@ -1,0 +1,18 @@
+{
+  "nombre": "ruta_y_corte",
+  "titulo": "Ruta: trote, plantada y corte a la derecha para recibir",
+  "personaje": "kitzu",
+  "fps": 12,
+  "interpolacion": "pchip",
+  "claves": [
+    {"t": 0.0, "ex": "determinada", "nota": "sale trotando"},
+    {"trote": {"t0": 0.0, "n": 2, "T": 0.3, "cy_c": 18, "alt": 42}},
+    {"t": 0.75, "cy": 60, "sy": 0.95, "inc": -10, "brazos": "alas", "ex": "grito", "nota": "planta el pie para cortar"},
+    {"paso": {"lado": "der", "t_a": 0.6, "t_b": 0.75, "x_ant": 374, "x_nuevo": 410, "alt": 20}},
+    {"t": 0.95, "cx": 40, "cy": 30, "inc": 8, "nota": "corta a la derecha"},
+    {"paso": {"lado": "izq", "t_a": 0.8, "t_b": 0.98, "x_ant": 266, "x_nuevo": 320, "alt": 26}},
+    {"t": 1.15, "cx": 40, "cy": 26, "inc": 0, "brazos": "diamante", "ex": "sorpresa", "nota": "manos arriba para recibir"},
+    {"t": 1.3, "balon": "der", "man_i": "agarra", "man_d": "agarra", "nota": "atrapa"},
+    {"t": 1.5, "cy": 30, "brazos": "cuna", "ex": "feliz", "nota": "asegura el balón"}
+  ]
+}

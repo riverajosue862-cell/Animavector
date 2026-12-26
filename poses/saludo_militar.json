@@ -1,0 +1,17 @@
+{
+  "nombre": "saludo_militar",
+  "piezas": {
+    "brazo-der": {
+      "rot": -85
+    },
+    "antebrazo-der": {
+      "rot": -40
+    },
+    "mano-der": {
+      "variante": "abierta"
+    },
+    "cabeza": {
+      "rot": -4
+    }
+  }
+}

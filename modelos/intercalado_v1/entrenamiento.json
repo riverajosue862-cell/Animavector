@@ -1,0 +1,16 @@
+{
+  "curvas_entrenamiento": 511,
+  "epocas": 40,
+  "redes": {
+    "mlp": {
+      "segundos": 35.9,
+      "perdida_final": 0.41962,
+      "parametros": 4737
+    },
+    "gru": {
+      "segundos": 233.6,
+      "perdida_final": 0.41895,
+      "parametros": 12161
+    }
+  }
+}

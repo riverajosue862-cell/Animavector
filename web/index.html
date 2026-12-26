@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animavector</title>
+<link rel="icon" href="/icono.svg">
+<link rel="stylesheet" href="/estilos.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Animavector</h1><span id="version"></span>
+  <nav id="secciones" aria-label="Secciones">
+    <a href="#vectorizar" data-titulo="Imagen a SVG, PDF, DXF y EPS (Alt+1)">Vectorizar</a>
+    <a href="#estudio" data-titulo="Piezas para rig, pixel art, sprites y 3D (Alt+2)">Estudio</a>
+    <a href="#personajes" data-titulo="Personajes y sus movimientos (Alt+3)">Personajes</a>
+  </nav>
+  <button type="button" id="abrirAyuda" title="Atajos de teclado (?)">Atajos</button>
+</header>
+
+<main>
+<section id="vectorizar" aria-label="Vectorizar" hidden>
+  <aside>
+    <div class="scroll">
+      <label class="suelta" id="suelta">
+        <b>Arrastra imágenes aquí</b><br>o haz clic para elegir · también puedes pegar (Ctrl+V)
+        <input type="file" id="archivo" accept="image/*" multiple>
+      </label>
+      <ul class="lista" id="lista" aria-label="Imágenes"></ul>
+      <div class="lote" id="lote" hidden>
+        <button type="button" id="aplicarTodas" title="Copia los ajustes de esta imagen a todas">Ajustes a todas</button>
+        <button type="button" id="vectorizarTodas">Vectorizar todas</button>
+      </div>
+
+      <details open>
+        <summary>Punto de partida</summary>
+        <div class="campo">
+          <label class="t" for="preset">Preset</label>
+          <select id="preset"></select>
+          <div class="ayuda" id="presetAyuda"></div>
+        </div>
+        <div class="campo"><span class="t">Modo</span><div class="seg" id="modo" role="group" aria-label="Modo"></div>
+          <div class="ayuda" id="modoAyuda"></div></div>
+      </details>
+      <div id="campos"></div>
+    </div>
+    <div class="acciones">
+      <button type="button" class="primario" id="btnVectorizar" disabled>Vectorizar</button>
+      <button type="button" id="btnAuto" disabled title="Prueba ~8 variantes, mide cada una y se queda con la mejor">Autoajustar</button>
+      <label class="check"><input type="checkbox" id="vivo" checked> Actualizar al mover un ajuste</label>
+    </div>
+  </aside>
+  <div class="trabajo">
+    <div class="barra">
+      <div class="grupo" id="vistas" role="group" aria-label="Vista">
+        <button type="button" data-v="lado" title="Tecla L" class="activo">Lado a lado</button>
+        <button type="button" data-v="cortina" title="Tecla C">Cortina</button>
+        <button type="button" data-v="error" title="Tecla E">Mapa de error</button>
+      </div>
+      <div class="grupo" id="herramientas" role="group" aria-label="Herramienta">
+        <button type="button" data-h="mover" title="Mover el lienzo (M)" class="activo">Mover</button>
+        <button type="button" data-h="borrar" title="Dibuja un rectángulo sobre el original para borrar marcas de agua o firmas (B)">Borrar zona</button>
+        <button type="button" data-h="recortar" title="Dibuja el área que quieres conservar (R)">Recortar</button>
+      </div>
+      <span class="sep"></span>
+      <div class="grupo" id="fondos" role="group" aria-label="Fondo del lienzo">
+        <button type="button" data-f="cuadros" class="activo" title="Fondo de cuadros" aria-label="Fondo de cuadros">▦</button><button type="button" data-f="blanco" title="Fondo blanco" aria-label="Fondo blanco">□</button><button type="button" data-f="negro" title="Fondo negro" aria-label="Fondo negro">■</button>
+      </div>
+      <button type="button" id="ajustar" title="Ajustar a la ventana (F o doble clic en el lienzo)">Ajustar</button>
+      <button type="button" id="z100" title="Tamaño real (1)">100 %</button>
+    </div>
+
+    <div class="vista fondo-cuadros" id="vista">
+      <div class="panel" id="pOrig" tabindex="0" role="group" aria-label="Lienzo del original"><span class="etq">Original</span>
+        <div class="lienzo" id="lOrig"></div>
+        <div class="vacio" id="vacio">Arrastra un logo, escudo o dibujo para empezar.<br>
+          Rueda = zoom · arrastrar = mover · doble clic = ajustar</div>
+      </div>
+      <div class="panel" id="pVec" tabindex="0" role="group" aria-label="Lienzo del vector"><span class="etq" id="etqVec">Vector</span>
+        <div class="lienzo" id="lVec"></div>
+      </div>
+      <div id="ocupado"></div>
+    </div>
+
+    <div class="pie">
+      <div class="nota"><b id="nPunt">—</b><span id="nVer">puntaje</span></div>
+      <div class="metricas" id="metricas"></div>
+      <div class="descargas">
+        <button type="button" data-fmt="svg" disabled>SVG</button><button type="button" data-fmt="pdf" disabled>PDF</button>
+        <button type="button" data-fmt="dxf" disabled>DXF</button><button type="button" data-fmt="eps" disabled>EPS</button>
+        <button type="button" data-fmt="png" disabled title="Hoja de comparación">Hoja</button>
+        <button type="button" id="btnZip" disabled title="Todas las imágenes vectorizadas en SVG, PDF, DXF y la hoja">ZIP de todas</button>
+      </div>
+      <div class="consejo" id="consejo"></div>
+      <div class="variantes" id="variantes"></div>
+    </div>
+  </div>
+</section>
+
+<section id="estudio" aria-label="Estudio" hidden>
+  <aside>
+    <div class="scroll">
+      <div class="seg" id="estTabs" role="group" aria-label="Herramienta del Estudio">
+        <button type="button" data-e="piezas" class="activo" aria-pressed="true">Piezas y rig</button>
+        <button type="button" data-e="pixel" aria-pressed="false">Pixel art</button>
+        <button type="button" data-e="animar" aria-pressed="false">Animación</button>
+      </div>
+      <div class="est-panel" data-e="piezas">
+        <p class="ayuda">Sube un personaje u objeto (PNG transparente o fondo plano). Se separa en piezas animables con su pivote y sale un rig cut-out.</p>
+        <input type="file" id="pzArchivo" accept="image/*" hidden tabindex="-1" aria-hidden="true">
+        <button type="button" id="pzElegir" class="primario ancho">Elegir imagen…</button>
+        <div class="est-nombre" id="pzNombre">Sin imagen</div>
+        <details open>
+          <summary>Detección</summary>
+          <div class="campo"><label class="t" for="pzModo">Modo automático</label>
+            <select id="pzModo"><option value="auto">Piezas conexas (auto)</option><option value="colores">Regiones de color</option></select></div>
+          <div class="campo"><label class="t" for="pzPivote">Pivote</label>
+            <select id="pzPivote"><option value="centro">Centro de la pieza</option><option value="centroide">Centroide</option><option value="inferior">Borde inferior</option></select></div>
+          <div class="est-dos">
+            <div class="campo"><label class="t" for="pzMinArea">Área mín. (0-1)</label><input type="number" id="pzMinArea" value="0.004" step="0.002" min="0" max="1"></div>
+            <div class="campo"><label class="t" for="pzColores">Colores (0 auto)</label><input type="number" id="pzColores" value="0" min="0" max="64"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="pzResto" checked> Pieza «resto» con lo no reclamado</label>
+          <div class="campo"><label class="t" for="pzDefs">Piezas definidas (JSON, opcional)</label>
+            <textarea id="pzDefs" rows="4" placeholder='[{"id":"cabeza","padre":"cuerpo","z":3,"pivote":[120,100],"region":{"tipo":"caja","caja":[70,10,170,102]}}]'></textarea>
+            <div class="ayuda">Región: caja, poligono, elipse, punto, mascara, todo o componente. El mayor z reclama sus píxeles primero.</div>
+          </div>
+        </details>
+        <button type="button" class="primario ancho" id="pzBtn">Generar piezas</button>
+        <div id="pzRes"></div>
+      </div>
+      <div class="est-panel" data-e="pixel" hidden>
+        <p class="ayuda">Sprite pixel art: detecta la cuadrícula y vectoriza con bordes rectos (sin curvas ni antialias) y la paleta exacta.</p>
+        <input type="file" id="pxArchivo" accept="image/*" hidden tabindex="-1" aria-hidden="true">
+        <button type="button" id="pxElegir" class="primario ancho">Elegir sprite…</button>
+        <div class="est-nombre" id="pxNombre">Sin imagen</div>
+        <details open><summary>Ajustes</summary>
+          <div class="est-dos">
+            <div class="campo"><label class="t" for="pxPx">Píxel art (px, 0 auto)</label><input type="number" id="pxPx" value="0" min="0" max="512"></div>
+            <div class="campo"><label class="t" for="pxEscala">Escala salida</label><input type="number" id="pxEscala" value="4" min="1" max="64"></div>
+            <div class="campo"><label class="t" for="pxColores">Colores (0 todos)</label><input type="number" id="pxColores" value="0" min="0" max="256"></div>
+            <div class="campo"><label class="t" for="pxTol">Tolerancia</label><input type="number" id="pxTol" value="0" min="0" max="255"></div>
+          </div>
+          <div class="campo"><label class="t" for="pxPaleta">Paleta fija (opcional)</label><input type="text" id="pxPaleta" placeholder="#0a8f8c,#ffffff,#111111"></div>
+          <label class="check"><input type="checkbox" id="pxFondo"> Quitar fondo</label>
+        </details>
+        <button type="button" class="primario ancho" id="pxBtn">Vectorizar pixel</button>
+        <div id="pxRes"></div>
+      </div>
+      <div class="est-panel" data-e="animar" hidden>
+        <p class="ayuda">Frames sueltos (varias imágenes), un GIF o una hoja de sprites → GIF, APNG, hoja PNG y SVG animado.</p>
+        <input type="file" id="anArchivos" accept="image/*" multiple hidden tabindex="-1" aria-hidden="true">
+        <button type="button" id="anElegir" class="primario ancho">Elegir frames / GIF / hoja…</button>
+        <div class="est-nombre" id="anNombre">Sin archivos</div>
+        <details open><summary>Ajustes</summary>
+          <label class="check"><input type="checkbox" id="anHoja"> Es una hoja de sprites</label>
+          <div class="est-dos">
+            <div class="campo"><label class="t" for="anFilas">Filas (0 auto)</label><input type="number" id="anFilas" value="0" min="0"></div>
+            <div class="campo"><label class="t" for="anCols">Columnas (0 auto)</label><input type="number" id="anCols" value="0" min="0"></div>
+            <div class="campo"><label class="t" for="anFps">FPS</label><input type="number" id="anFps" value="8" min="1" max="60" step="0.5"></div>
+            <div class="campo"><label class="t" for="anPx">Píxel art (0 auto)</label><input type="number" id="anPx" value="0" min="0" max="512"></div>
+            <div class="campo"><label class="t" for="anEscala">Escala</label><input type="number" id="anEscala" value="4" min="1" max="64"></div>
+            <div class="campo"><label class="t" for="anColumnas">Columnas hoja salida (0 auto)</label><input type="number" id="anColumnas" value="0" min="0"></div>
+          </div>
+          <div class="campo"><label class="t" for="anAlinear">Alinear</label><select id="anAlinear"><option value="centro">Centro</option><option value="pies">Pies</option></select></div>
+        </details>
+        <button type="button" class="primario ancho" id="anBtn">Animar</button>
+        <div id="anRes"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="est-vista">
+    <div class="est-panel" data-e="piezas">
+      <div class="est-lienzo" id="pzVista"><span class="ayuda">Aquí verás las piezas, sus contornos y pivotes.</span></div>
+      <div id="pzExtra" class="est-extra"></div>
+    </div>
+    <div class="est-panel" data-e="pixel" hidden>
+      <div class="est-lienzo" id="pxVista"><span class="ayuda">Aquí verás el sprite pixelado.</span></div>
+      <div id="pxExtra" class="est-extra"></div>
+    </div>
+    <div class="est-panel" data-e="animar" hidden>
+      <div class="est-lienzo" id="anVista"><span class="ayuda">Aquí verás la animación y su hoja de sprites.</span></div>
+      <div id="anExtra" class="est-extra"></div>
+    </div>
+  </div>
+  <div id="estOcupado"></div>
+</section>
+
+<section id="personajes" aria-label="Personajes" hidden>
+  <aside>
+    <div class="scroll">
+      <div class="titulo"><h2>Personaje</h2>
+        <button type="button" id="pjReleer" title="Lee otra vez las carpetas plantillas y sprites">Volver a leer</button></div>
+      <div id="pjLista" role="group" aria-label="Personaje"></div>
+      <div id="pjRevision"></div>
+      <p class="ayuda" id="pjOriginal" hidden></p>
+      <details open id="pjOpciones"><summary>Opciones del clip</summary>
+        <div class="campo"><label class="t" for="pjEscala">Tamaño</label>
+          <select id="pjEscala"><option value="0.25">Chico (×0.25)</option><option value="0.5" selected>Normal (×0.5)</option><option value="1">Grande (×1)</option><option value="2">Muy grande (×2)</option></select></div>
+        <div class="campo"><label class="t" for="pjAlto">Alto de los sprites de 8 bits</label>
+          <select id="pjAlto"><option value="32">32 px</option><option value="48">48 px</option><option value="64" selected>64 px</option><option value="96">96 px</option><option value="128">128 px</option></select></div>
+        <div class="campo"><label class="t" for="pjInterp">Suavidad entre poses</label><select id="pjInterp"></select></div>
+      </details>
+      <details><summary>Crear otro personaje</summary>
+        <p class="ayuda">Copia <code>plantillas/robot_ejemplo.py</code> con otro nombre, cambia el <code>id</code> de su FICHA y sus
+          dibujos, y pulsa «Volver a leer». Aquí mismo verás qué le falta. Los detalles están en <code>GUIA_IA.md</code>, sección 12.</p>
+      </details>
+    </div>
+  </aside>
+  <div class="trabajo pj-trabajo">
+    <div class="barra">
+      <h2 id="pjTitulo"></h2><span class="sep"></span>
+      <div class="grupo" id="pjVistas" role="group" aria-label="Vista del clip">
+        <button type="button" data-v="gif">Animación</button><button type="button" data-v="gif8">8 bits</button><button type="button" data-v="sheet">Hoja</button>
+      </div>
+      <button type="button" class="primario" id="pjGenerar">Generar</button>
+    </div>
+    <div id="pjEscenario"><p class="ayuda" id="pjPista"></p><div id="pjOcupado"></div></div>
+    <div id="pjRes"></div>
+    <div id="pjMovs" role="group" aria-label="Movimientos"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="ayuda" aria-labelledby="ayudaTitulo">
+  <div class="titulo"><h2 id="ayudaTitulo">Atajos de teclado</h2><button type="button" id="cerrarAyuda">Cerrar</button></div>
+  <div id="atajosLista"></div>
+  <label class="check"><input type="checkbox" id="atajosLetras" checked> Usar los atajos de una sola tecla</label>
+</dialog>
+<div class="avisos" id="avisos" aria-live="polite"></div>
+</body>
+</html>

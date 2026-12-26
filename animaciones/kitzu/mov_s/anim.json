@@ -1,0 +1,2310 @@
+{
+ "version": 1,
+ "tipo": "kitzu-anim",
+ "nombre": "mov_s",
+ "personaje": "kitzu_ilustrado",
+ "paleta": "whitefoxies",
+ "rig": "../kitzu_rig.json",
+ "duracion": 2.0,
+ "fps": 12,
+ "interpolacion": "lineal",
+ "interpolacion_claves": "pchip",
+ "generado_por": "animaciones/kitzu/generar_kitzu_animacion.py",
+ "claves": [
+  {
+   "t": 0.0,
+   "cy": 40,
+   "pix_i": 250,
+   "pix_d": 390,
+   "bi": -24,
+   "abi": -105,
+   "bd": -40,
+   "abd": -70,
+   "man_i": "abierta",
+   "man_d": "abierta",
+   "ex": "determinada",
+   "nota": "postura de espera con las manos arriba (ref #1)"
+  },
+  {
+   "t": 0.25,
+   "cy": 48,
+   "balon": "der",
+   "man_d": "agarra",
+   "nota": "el balon llega a la mano (ref #2: estaba al hombro)"
+  },
+  {
+   "t": 0.33,
+   "cy": 52,
+   "inc": 3,
+   "nota": "balon al pecho con ambas manos, rodillas mas flexionadas (ref #3)",
+   "bi": -22,
+   "abi": -120,
+   "bd": 22,
+   "abd": 120,
+   "man_i": "agarra",
+   "man_d": "agarra"
+  },
+  {
+   "t": 0.5,
+   "cx": 0.0,
+   "inc": 10.084422251636282,
+   "cy": 26,
+   "pix_i": 250.0,
+   "pix_d": 390.0,
+   "alt_i": 0.0,
+   "alt_d": 0.0,
+   "man_i": "puno",
+   "man_d": "agarra",
+   "bi": 16,
+   "abi": -14,
+   "bd": 22,
+   "abd": 118,
+   "balon": "der"
+  },
+  {
+   "t": 0.64,
+   "cx": 52.900672706322595,
+   "inc": 16.31693796005324,
+   "cy": 8.0,
+   "pix_i": 300.7975432332819,
+   "alt_i": 46.0,
+   "pix_d": 390.0,
+   "alt_d": 0.0,
+   "bi": -5.0,
+   "abi": -57.0,
+   "bd": 22.0,
+   "abd": 118.0
+  },
+  {
+   "t": 0.78,
+   "cx": 85.59508646656383,
+   "inc": 6.232515708416955,
+   "cy": 26,
+   "pix_i": 351.5950864665638,
+   "pix_d": 390.0,
+   "alt_i": 0.0,
+   "alt_d": 0.0,
+   "man_i": "puno",
+   "man_d": "agarra",
+   "bi": -26,
+   "abi": -100,
+   "bd": 22,
+   "abd": 118,
+   "balon": "der"
+  },
+  {
+   "t": 0.92,
+   "cx": 85.59508646656381,
+   "inc": -6.23251570841699,
+   "cy": 8.0,
+   "pix_d": 408.4503363531613,
+   "alt_d": 46.0,
+   "pix_i": 351.5950864665638,
+   "alt_i": 0.0,
+   "bi": -5.0,
+   "abi": -57.0,
+   "bd": 22.0,
+   "abd": 118.0
+  },
+  {
+   "t": 1.06,
+   "cx": 52.90067270632255,
+   "inc": -16.31693796005324,
+   "cy": 26,
+   "pix_i": 351.5950864665638,
+   "pix_d": 426.90067270632255,
+   "alt_i": 0.0,
+   "alt_d": 0.0,
+   "man_i": "puno",
+   "man_d": "agarra",
+   "bi": 16,
+   "abi": -14,
+   "bd": 22,
+   "abd": 118,
+   "balon": "der"
+  },
+  {
+   "t": 1.2000000000000002,
+   "cx": -6.89142365806851e-14,
+   "inc": -20.16884450327254,
+   "cy": 8.0,
+   "pix_i": 282.3472068801206,
+   "alt_i": 46.0,
+   "pix_d": 426.90067270632255,
+   "alt_d": 0.0,
+   "bi": -5.0,
+   "abi": -57.0,
+   "bd": 22.0,
+   "abd": 118.0
+  },
+  {
+   "t": 1.34,
+   "cx": -52.9006727063226,
+   "inc": -16.316937960053224,
+   "cy": 26,
+   "pix_i": 213.0993272936774,
+   "pix_d": 426.90067270632255,
+   "alt_i": 0.0,
+   "alt_d": 0.0,
+   "man_i": "puno",
+   "man_d": "agarra",
+   "bi": -26,
+   "abi": -100,
+   "bd": 22,
+   "abd": 118,
+   "balon": "der"
+  },
+  {
+   "t": 1.48,
+   "cx": -85.59508646656381,
+   "inc": -6.2325157084169724,
+   "cy": 8.0,
+   "pix_d": 357.6527931198794,
+   "alt_d": 46.0,
+   "pix_i": 213.0993272936774,
+   "alt_i": 0.0,
+   "bi": -5.0,
+   "abi": -57.0,
+   "bd": 22.0,
+   "abd": 118.0
+  },
+  {
+   "t": 1.62,
+   "cx": -85.5950864665638,
+   "inc": 6.2325157084169724,
+   "cy": 26,
+   "pix_i": 213.0993272936774,
+   "pix_d": 288.40491353343623,
+   "alt_i": 0.0,
+   "alt_d": 0.0,
+   "man_i": "puno",
+   "man_d": "agarra",
+   "bi": 16,
+   "abi": -14,
+   "bd": 22,
+   "abd": 118,
+   "balon": "der"
+  },
+  {
+   "t": 1.7600000000000002,
+   "cx": -52.900672706322474,
+   "inc": 16.31693796005324,
+   "cy": 8.0,
+   "pix_i": 239.5496636468387,
+   "alt_i": 46.0,
+   "pix_d": 288.40491353343623,
+   "alt_d": 0.0,
+   "bi": -5.0,
+   "abi": -57.0,
+   "bd": 22.0,
+   "abd": 118.0
+  },
+  {
+   "t": 1.9000000000000001,
+   "cx": 0.0,
+   "inc": 10.084422251636196,
+   "cy": 26,
+   "pix_i": 266.0,
+   "pix_d": 288.40491353343623,
+   "alt_i": 0.0,
+   "alt_d": 0.0,
+   "man_i": "puno",
+   "man_d": "agarra",
+   "bi": -26,
+   "abi": -100,
+   "bd": 22,
+   "abd": 118,
+   "balon": "der"
+  }
+ ],
+ "keyframes": [
+  {
+   "t": 0.0,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 160.0,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 160.0,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 0.0,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -24.0,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -105.0,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "abierta",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": -40.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": -70.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "abierta",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": false,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 33.283
+    },
+    "pierna-izq": {
+     "rot": -59.073
+    },
+    "muslo-der": {
+     "rot": -33.283
+    },
+    "pierna-der": {
+     "rot": 59.073
+    }
+   }
+  },
+  {
+   "t": 0.08333333333333333,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 162.00322735806606,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 162.00322735806606,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 0.0,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -24.0,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -105.0,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "abierta",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": -40.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": -70.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "abierta",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": false,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 34.087
+    },
+    "pierna-izq": {
+     "rot": -60.6
+    },
+    "muslo-der": {
+     "rot": -34.087
+    },
+    "pierna-der": {
+     "rot": 60.6
+    }
+   }
+  },
+  {
+   "t": 0.16666666666666666,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 164.7640304737079,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 164.7640304737079,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 0.0,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -24.0,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -105.0,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "abierta",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": -40.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": -70.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "abierta",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": false,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 35.169
+    },
+    "pierna-izq": {
+     "rot": -62.649
+    },
+    "muslo-der": {
+     "rot": -35.169
+    },
+    "pierna-der": {
+     "rot": 62.649
+    }
+   }
+  },
+  {
+   "t": 0.25,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 168.0,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 168.0,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 0.0,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -24.0,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -105.0,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "abierta",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": -40.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": -70.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 36.401
+    },
+    "pierna-izq": {
+     "rot": -64.977
+    },
+    "muslo-der": {
+     "rot": -36.401
+    },
+    "pierna-der": {
+     "rot": 64.977
+    }
+   }
+  },
+  {
+   "t": 0.3333333333333333,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 171.97933039286488,
+     "rot": 3.1309868112370083,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 171.97933039286488,
+     "rot": 0.0,
+     "sx": 1.0,
+     "sy": 0.9910840973294375,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -0.9392960433711024,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -21.825266264471285,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -119.87933750970592,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 119.99772334923973,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 33.473
+    },
+    "pierna-izq": {
+     "rot": -66.082
+    },
+    "muslo-der": {
+     "rot": -42.245
+    },
+    "pierna-der": {
+     "rot": 69.28
+    }
+   }
+  },
+  {
+   "t": 0.4166666666666667,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 161.6349722885279,
+     "rot": 6.529971195085292,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 161.6349722885279,
+     "rot": -1.0865481705883582,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -1.9589913585255874,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -1.5866451750418022,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -65.44137624292316,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.97059200458345,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 24.569
+    },
+    "pierna-izq": {
+     "rot": -56.298
+    },
+    "muslo-der": {
+     "rot": -43.161
+    },
+    "pierna-der": {
+     "rot": 63.731
+    }
+   }
+  },
+  {
+   "t": 0.5,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 146.0,
+     "rot": 10.084422251636282,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 146.0,
+     "rot": -2.6252113131692694,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -3.0253266754908843,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": 16.0,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -14.0,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 11.584
+    },
+    "pierna-izq": {
+     "rot": -38.654
+    },
+    "muslo-der": {
+     "rot": -41.726
+    },
+    "pierna-der": {
+     "rot": 53.356
+    }
+   }
+  },
+  {
+   "t": 0.5833333333333334,
+   "piezas": {
+    "torso": {
+     "dx": 108.12059916512925,
+     "dy": 132.55768063213102,
+     "rot": 14.66862666796952,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 108.12059916512925,
+     "dy": 132.55768063213102,
+     "rot": -4.215148112712646,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -4.400588000390855,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": 5.547902494331061,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -35.401913940179256,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 13.345
+    },
+    "pierna-izq": {
+     "rot": -50.532
+    },
+    "muslo-der": {
+     "rot": -36.96
+    },
+    "pierna-der": {
+     "rot": 45.369
+    }
+   }
+  },
+  {
+   "t": 0.6666666666666666,
+   "piezas": {
+    "torso": {
+     "dx": 141.05183940455737,
+     "dy": 129.71039844509232,
+     "rot": 15.686147933524861,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 141.05183940455737,
+     "dy": 129.71039844509232,
+     "rot": -6.194939387639588,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -4.705844380057458,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -9.616780045351463,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -66.4534067595292,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 15.188
+    },
+    "pierna-izq": {
+     "rot": -57.758
+    },
+    "muslo-der": {
+     "rot": -29.619
+    },
+    "pierna-der": {
+     "rot": 41.846
+    }
+   }
+  },
+  {
+   "t": 0.75,
+   "piezas": {
+    "torso": {
+     "dx": 163.19269915351936,
+     "dy": 143.87463556851313,
+     "rot": 8.89813622283249,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 163.19269915351936,
+     "dy": 143.87463556851313,
+     "rot": -7.3002395813790875,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -2.669440866849747,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -24.278061224489797,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -96.47412536443147,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 12.684
+    },
+    "pierna-izq": {
+     "rot": -44.008
+    },
+    "muslo-der": {
+     "rot": -19.848
+    },
+    "pierna-der": {
+     "rot": 47.498
+    }
+   }
+  },
+  {
+   "t": 0.8333333333333334,
+   "piezas": {
+    "torso": {
+     "dx": 165.59508646656383,
+     "dy": 140.15354713313897,
+     "rot": 1.5578232043141087,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 165.59508646656383,
+     "dy": 140.15354713313897,
+     "rot": -4.724418867204161,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -0.4673469612942326,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -21.065759637188208,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -89.89655544757585,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 18.817
+    },
+    "pierna-izq": {
+     "rot": -40.893
+    },
+    "muslo-der": {
+     "rot": -14.009
+    },
+    "pierna-der": {
+     "rot": 52.094
+    }
+   }
+  },
+  {
+   "t": 0.9166666666666666,
+   "piezas": {
+    "torso": {
+     "dx": 165.59508646656383,
+     "dy": 128.0301263362488,
+     "rot": -5.964859309613697,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 165.59508646656383,
+     "dy": 128.0301263362488,
+     "rot": -1.3900513760387818,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 1.789457792884109,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -5.511621315192759,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -58.047605550156604,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 23.346
+    },
+    "pierna-izq": {
+     "rot": -33.204
+    },
+    "muslo-der": {
+     "rot": -13.686
+    },
+    "pierna-der": {
+     "rot": 63.423
+    }
+   }
+  },
+  {
+   "t": 1.0,
+   "piezas": {
+    "torso": {
+     "dx": 151.4241325210642,
+     "dy": 138.91545189504373,
+     "rot": -12.737905168390615,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 151.4241325210642,
+     "dy": 138.91545189504373,
+     "rot": 2.0551032944483723,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 3.8213715505171844,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": 9.938775510204072,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -26.411078717201185,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 36.749
+    },
+    "pierna-izq": {
+     "rot": -50.227
+    },
+    "muslo-der": {
+     "rot": -4.901
+    },
+    "pierna-der": {
+     "rot": 47.422
+    }
+   }
+  },
+  {
+   "t": 1.0833333333333333,
+   "piezas": {
+    "torso": {
+     "dx": 125.5292822106114,
+     "dy": 144.66666666666669,
+     "rot": -17.24746477783131,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 125.5292822106114,
+     "dy": 144.66666666666669,
+     "rot": 5.1499662735384995,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 5.174239433349393,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": 14.930555555555566,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -16.189814814814795,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 41.833
+    },
+    "pierna-izq": {
+     "rot": -59.709
+    },
+    "muslo-der": {
+     "rot": 2.686
+    },
+    "pierna-der": {
+     "rot": 29.042
+    }
+   }
+  },
+  {
+   "t": 1.1666666666666667,
+   "piezas": {
+    "torso": {
+     "dx": 93.13478514664769,
+     "dy": 142.35618157070704,
+     "rot": -19.85851478050084,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 93.13478514664769,
+     "dy": 142.35618157070704,
+     "rot": 7.462387820911872,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 5.957554434150252,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": 0.9070294784580302,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -44.90465392506213,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 59.629
+    },
+    "pierna-izq": {
+     "rot": -83.151
+    },
+    "muslo-der": {
+     "rot": 6.664
+    },
+    "pierna-der": {
+     "rot": 14.15
+    }
+   }
+  },
+  {
+   "t": 1.25,
+   "piezas": {
+    "torso": {
+     "dx": 60.08291031873824,
+     "dy": 148.2067632030859,
+     "rot": -19.502935012369313,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 60.08291031873824,
+     "dy": 148.2067632030859,
+     "rot": 8.776320755566191,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 5.850880503710794,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -14.221938775510207,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -75.88301749271136,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 62.978
+    },
+    "pierna-izq": {
+     "rot": -82.163
+    },
+    "muslo-der": {
+     "rot": 0.117
+    },
+    "pierna-der": {
+     "rot": 13.557
+    }
+   }
+  },
+  {
+   "t": 1.3333333333333333,
+   "piezas": {
+    "torso": {
+     "dx": 29.079020063121803,
+     "dy": 155.3860682671295,
+     "rot": -16.583084046470816,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 29.079020063121803,
+     "dy": 155.3860682671295,
+     "rot": 8.936331651225379,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 4.974925213941245,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -25.907029478458046,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -99.8096317892236,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 52.156
+    },
+    "pierna-izq": {
+     "rot": -64.819
+    },
+    "muslo-der": {
+     "rot": -9.176
+    },
+    "pierna-der": {
+     "rot": 13.479
+    }
+   }
+  },
+  {
+   "t": 1.4166666666666667,
+   "piezas": {
+    "torso": {
+     "dx": 3.8948579276257504,
+     "dy": 135.7181729834791,
+     "rot": -11.444369496752202,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 3.8948579276257504,
+     "dy": 135.7181729834791,
+     "rot": 7.761359150024087,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 3.4333108490256605,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -16.85345804988661,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -81.27136648310115,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 31.435
+    },
+    "pierna-izq": {
+     "rot": -46.335
+    },
+    "muslo-der": {
+     "rot": -25.199
+    },
+    "pierna-der": {
+     "rot": 34.857
+    }
+   }
+  },
+  {
+   "t": 1.5,
+   "piezas": {
+    "torso": {
+     "dx": -5.595086466563814,
+     "dy": 128.99708454810497,
+     "rot": -4.566896209885255,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": -5.595086466563814,
+     "dy": 128.99708454810497,
+     "rot": 5.732057325775774,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": 1.3700688629655764,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -1.6326530612244878,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -50.10495626822157,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 14.799
+    },
+    "pierna-izq": {
+     "rot": -32.274
+    },
+    "muslo-der": {
+     "rot": -38.376
+    },
+    "pierna-der": {
+     "rot": 60.477
+    }
+   }
+  },
+  {
+   "t": 1.5833333333333333,
+   "piezas": {
+    "torso": {
+     "dx": -5.595086466563799,
+     "dy": 142.94266277939744,
+     "rot": 3.08900305786396,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": -5.595086466563799,
+     "dy": 142.94266277939744,
+     "rot": 2.6841866893261637,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -0.9267009173591879,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": 13.496315192743744,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -19.12659270057233,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 10.651
+    },
+    "pierna-izq": {
+     "rot": -41.304
+    },
+    "muslo-der": {
+     "rot": -32.421
+    },
+    "pierna-der": {
+     "rot": 53.979
+    }
+   }
+  },
+  {
+   "t": 1.6666666666666667,
+   "piezas": {
+    "torso": {
+     "dx": -0.11227681703179826,
+     "dy": 141.33333333333334,
+     "rot": 10.498708593787036,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": -0.11227681703179826,
+     "dy": 141.33333333333334,
+     "rot": -0.7010204419413544,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -3.149612578136111,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": 12.111111111111112,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -21.96296296296296,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 4.466
+    },
+    "pierna-izq": {
+     "rot": -45.065
+    },
+    "muslo-der": {
+     "rot": -36.354
+    },
+    "pierna-der": {
+     "rot": 50.909
+    }
+   }
+  },
+  {
+   "t": 1.75,
+   "piezas": {
+    "torso": {
+     "dx": 24.13376895760421,
+     "dy": 128.26239067055394,
+     "rot": 16.22275462528686,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 24.13376895760421,
+     "dy": 128.26239067055394,
+     "rot": -4.004161300274618,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -4.866826387586058,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -3.400510204081627,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -53.724854227405224,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 5.675
+    },
+    "pierna-izq": {
+     "rot": -58.471
+    },
+    "muslo-der": {
+     "rot": -33.348
+    },
+    "pierna-der": {
+     "rot": 41.785
+    }
+   }
+  },
+  {
+   "t": 1.8333333333333333,
+   "piezas": {
+    "torso": {
+     "dx": 52.005860750152564,
+     "dy": 132.93877551020407,
+     "rot": 14.858518895541842,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 52.005860750152564,
+     "dy": 132.93877551020407,
+     "rot": -7.058766570086185,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -4.457555668662552,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -15.999999999999996,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -79.52380952380952,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 7.793
+    },
+    "pierna-izq": {
+     "rot": -54.4
+    },
+    "muslo-der": {
+     "rot": -26.639
+    },
+    "pierna-der": {
+     "rot": 43.031
+    }
+   }
+  },
+  {
+   "t": 1.9166666666666667,
+   "piezas": {
+    "torso": {
+     "dx": 80.0,
+     "dy": 146.0,
+     "rot": 10.084422251636196,
+     "sx": 1.0,
+     "sy": 1.0,
+     "variante": "frente"
+    },
+    "colas": {
+     "dx": 80.0,
+     "dy": 146.0,
+     "rot": -6.967650852180745,
+     "sx": 1.0,
+     "sy": 1.0,
+     "z": 0
+    },
+    "cabeza": {
+     "rot": -3.025326675490859,
+     "variante": "frente"
+    },
+    "ojos": {
+     "visible": true,
+     "variante": "enojado"
+    },
+    "boca": {
+     "visible": true,
+     "variante": "abierta"
+    },
+    "brazo-izq": {
+     "rot": -26.0,
+     "z": 28
+    },
+    "antebrazo-izq": {
+     "rot": -99.99999999999999,
+     "z": 29
+    },
+    "mano-izq": {
+     "rot": 0.0,
+     "variante": "puno",
+     "z": 30
+    },
+    "brazo-der": {
+     "rot": 22.0,
+     "z": 28
+    },
+    "antebrazo-der": {
+     "rot": 118.0,
+     "z": 29
+    },
+    "mano-der": {
+     "rot": 0.0,
+     "variante": "agarra",
+     "z": 30
+    },
+    "balon-izq": {
+     "visible": false,
+     "z": 29
+    },
+    "balon-der": {
+     "visible": true,
+     "z": 29
+    },
+    "bandera-izq": {
+     "visible": false,
+     "z": 31
+    },
+    "bandera-der": {
+     "visible": false,
+     "z": 31
+    },
+    "muslo-izq": {
+     "rot": 8.704
+    },
+    "pierna-izq": {
+     "rot": -39.372
+    },
+    "muslo-der": {
+     "rot": -16.793
+    },
+    "pierna-der": {
+     "rot": 46.428
+    }
+   }
+  }
+ ]
+}

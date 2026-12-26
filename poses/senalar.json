@@ -1,0 +1,14 @@
+{
+  "nombre": "senalar",
+  "piezas": {
+    "brazo-der": {
+      "rot": -45
+    },
+    "antebrazo-der": {
+      "rot": -10
+    },
+    "mano-der": {
+      "variante": "senala"
+    }
+  }
+}

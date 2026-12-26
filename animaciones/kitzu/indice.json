@@ -1,0 +1,271 @@
+{
+  "personaje": "Kitzu #23 (White Foxies)",
+  "plantilla": "plantillas/kitzu_ilustrado.py",
+  "paleta": "whitefoxies",
+  "fps": 12,
+  "lienzo": {
+    "ancho": 800,
+    "alto": 1080
+  },
+  "escala_png": 0.5,
+  "generador": "animaciones/kitzu/generar_kitzu_animacion.py",
+  "motor": "vectorizador/coreografia.py",
+  "referencias": "referencias/indice.json (MP4 en referencias/_videos, ignorados por git)",
+  "avisos": [
+    "mov_s: la referencia no contiene un corte en S (son 3 cuadros del arranque del rótulo SPIN); la curva doble es diseño propio."
+  ],
+  "clips": [
+    {
+      "nombre": "mov_dip",
+      "expresion": "dip",
+      "cuadros": 28,
+      "fps": 12,
+      "duracion": 2.333,
+      "referencia": {
+        "ruta": "referencias/movimientos/mov_dip",
+        "duracion": 2.27,
+        "cuadros": 11,
+        "fps": 5
+      },
+      "archivos": {
+        "cuadros": "mov_dip/cuadros",
+        "svg": "mov_dip/svg",
+        "hoja": "mov_dip/hoja.png",
+        "gif": "mov_dip/animacion.gif",
+        "apng": "mov_dip/animacion.apng",
+        "atlas": "mov_dip/atlas.json",
+        "anim": "mov_dip/anim.json",
+        "analisis": "mov_dip/analisis.md"
+      },
+      "sprites_8bit": {
+        "carpeta": "mov_dip/8bit",
+        "celda_px": [
+          64,
+          64
+        ],
+        "colores": 7,
+        "cuadros": 28
+      },
+      "validacion": {
+        "pies_plantados_error_ik_max_px": 0.0,
+        "pies_plantados_deslizamiento_max_px_entre_cuadros": 0.18,
+        "suela_vs_suelo_max_px_pie_plantado": 0.77,
+        "cadera_bajada_automatica_max_px": 15.8,
+        "cuadros_de_espalda": 0,
+        "cuadros_recortados_por_el_lienzo": [],
+        "cuadros": 28
+      },
+      "segundos": 6.3
+    },
+    {
+      "nombre": "mov_hip_flip",
+      "expresion": "hip flip",
+      "cuadros": 34,
+      "fps": 12,
+      "duracion": 2.833,
+      "referencia": {
+        "ruta": "referencias/movimientos/mov_hip_flip",
+        "duracion": 2.83,
+        "cuadros": 14,
+        "fps": 5
+      },
+      "archivos": {
+        "cuadros": "mov_hip_flip/cuadros",
+        "svg": "mov_hip_flip/svg",
+        "hoja": "mov_hip_flip/hoja.png",
+        "gif": "mov_hip_flip/animacion.gif",
+        "apng": "mov_hip_flip/animacion.apng",
+        "atlas": "mov_hip_flip/atlas.json",
+        "anim": "mov_hip_flip/anim.json",
+        "analisis": "mov_hip_flip/analisis.md"
+      },
+      "sprites_8bit": {
+        "carpeta": "mov_hip_flip/8bit",
+        "celda_px": [
+          64,
+          64
+        ],
+        "colores": 7,
+        "cuadros": 34
+      },
+      "validacion": {
+        "pies_plantados_error_ik_max_px": 0.0,
+        "pies_plantados_deslizamiento_max_px_entre_cuadros": 0.29,
+        "suela_vs_suelo_max_px_pie_plantado": 0.77,
+        "cadera_bajada_automatica_max_px": 0.0,
+        "cuadros_de_espalda": 6,
+        "cuadros_recortados_por_el_lienzo": [],
+        "cuadros": 34
+      },
+      "segundos": 3.4
+    },
+    {
+      "nombre": "mov_dip_spin",
+      "expresion": "dip y spin",
+      "cuadros": 28,
+      "fps": 12,
+      "duracion": 2.333,
+      "referencia": {
+        "ruta": "referencias/movimientos/mov_dip_spin",
+        "duracion": 2.3,
+        "cuadros": 12,
+        "fps": 5
+      },
+      "archivos": {
+        "cuadros": "mov_dip_spin/cuadros",
+        "svg": "mov_dip_spin/svg",
+        "hoja": "mov_dip_spin/hoja.png",
+        "gif": "mov_dip_spin/animacion.gif",
+        "apng": "mov_dip_spin/animacion.apng",
+        "atlas": "mov_dip_spin/atlas.json",
+        "anim": "mov_dip_spin/anim.json",
+        "analisis": "mov_dip_spin/analisis.md"
+      },
+      "sprites_8bit": {
+        "carpeta": "mov_dip_spin/8bit",
+        "celda_px": [
+          64,
+          64
+        ],
+        "colores": 7,
+        "cuadros": 28
+      },
+      "validacion": {
+        "pies_plantados_error_ik_max_px": 0.0,
+        "pies_plantados_deslizamiento_max_px_entre_cuadros": 0.01,
+        "suela_vs_suelo_max_px_pie_plantado": 4.86,
+        "cadera_bajada_automatica_max_px": 6.3,
+        "cuadros_de_espalda": 4,
+        "cuadros_recortados_por_el_lienzo": [],
+        "cuadros": 28
+      },
+      "segundos": 2.9
+    },
+    {
+      "nombre": "mov_cut_back",
+      "expresion": "cut back",
+      "cuadros": 29,
+      "fps": 12,
+      "duracion": 2.417,
+      "referencia": {
+        "ruta": "referencias/movimientos/mov_cut_back",
+        "duracion": 2.4,
+        "cuadros": 12,
+        "fps": 5
+      },
+      "archivos": {
+        "cuadros": "mov_cut_back/cuadros",
+        "svg": "mov_cut_back/svg",
+        "hoja": "mov_cut_back/hoja.png",
+        "gif": "mov_cut_back/animacion.gif",
+        "apng": "mov_cut_back/animacion.apng",
+        "atlas": "mov_cut_back/atlas.json",
+        "anim": "mov_cut_back/anim.json",
+        "analisis": "mov_cut_back/analisis.md"
+      },
+      "sprites_8bit": {
+        "carpeta": "mov_cut_back/8bit",
+        "celda_px": [
+          64,
+          64
+        ],
+        "colores": 7,
+        "cuadros": 29
+      },
+      "validacion": {
+        "pies_plantados_error_ik_max_px": 0.0,
+        "pies_plantados_deslizamiento_max_px_entre_cuadros": 0.67,
+        "suela_vs_suelo_max_px_pie_plantado": 1.64,
+        "cadera_bajada_automatica_max_px": 5.1,
+        "cuadros_de_espalda": 9,
+        "cuadros_recortados_por_el_lienzo": [],
+        "cuadros": 29
+      },
+      "segundos": 3.1
+    },
+    {
+      "nombre": "mov_s",
+      "expresion": "corte en S",
+      "cuadros": 24,
+      "fps": 12,
+      "duracion": 2.0,
+      "referencia": {
+        "ruta": "referencias/movimientos/mov_s",
+        "duracion": 0.6,
+        "cuadros": 3,
+        "fps": 5
+      },
+      "archivos": {
+        "cuadros": "mov_s/cuadros",
+        "svg": "mov_s/svg",
+        "hoja": "mov_s/hoja.png",
+        "gif": "mov_s/animacion.gif",
+        "apng": "mov_s/animacion.apng",
+        "atlas": "mov_s/atlas.json",
+        "anim": "mov_s/anim.json",
+        "analisis": "mov_s/analisis.md"
+      },
+      "sprites_8bit": {
+        "carpeta": "mov_s/8bit",
+        "celda_px": [
+          64,
+          64
+        ],
+        "colores": 7,
+        "cuadros": 24
+      },
+      "validacion": {
+        "pies_plantados_error_ik_max_px": 0.0,
+        "pies_plantados_deslizamiento_max_px_entre_cuadros": 0.43,
+        "suela_vs_suelo_max_px_pie_plantado": 1.08,
+        "cadera_bajada_automatica_max_px": 15.0,
+        "cuadros_de_espalda": 0,
+        "cuadros_recortados_por_el_lienzo": [],
+        "cuadros": 24
+      },
+      "segundos": 2.6
+    },
+    {
+      "nombre": "mov_spin",
+      "expresion": "spin",
+      "cuadros": 24,
+      "fps": 12,
+      "duracion": 2.0,
+      "referencia": {
+        "ruta": "referencias/movimientos/mov_spin",
+        "duracion": 1.87,
+        "cuadros": 9,
+        "fps": 5
+      },
+      "archivos": {
+        "cuadros": "mov_spin/cuadros",
+        "svg": "mov_spin/svg",
+        "hoja": "mov_spin/hoja.png",
+        "gif": "mov_spin/animacion.gif",
+        "apng": "mov_spin/animacion.apng",
+        "atlas": "mov_spin/atlas.json",
+        "anim": "mov_spin/anim.json",
+        "analisis": "mov_spin/analisis.md"
+      },
+      "sprites_8bit": {
+        "carpeta": "mov_spin/8bit",
+        "celda_px": [
+          64,
+          64
+        ],
+        "colores": 7,
+        "cuadros": 24
+      },
+      "validacion": {
+        "pies_plantados_error_ik_max_px": 0.0,
+        "pies_plantados_deslizamiento_max_px_entre_cuadros": 0.01,
+        "suela_vs_suelo_max_px_pie_plantado": 0.77,
+        "cadera_bajada_automatica_max_px": 0.0,
+        "cuadros_de_espalda": 3,
+        "cuadros_recortados_por_el_lienzo": [],
+        "cuadros": 24
+      },
+      "segundos": 2.5
+    }
+  ]
+}

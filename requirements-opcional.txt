@@ -1,0 +1,11 @@
+# Extras: sin ellos la ventana, la CLI y el MCP funcionan; solo faltan estas funciones.
+#   py -m pip install -r requirements-opcional.txt
+
+torch>=2.12,<3            # --interpolacion neural, movimiento flag y método pixeloe
+pixeloe==1.0.0            # sprites de 8 bits con --metodo pixeloe
+ultralytics>=8.4,<9       # video: encuadrar atletas (YOLO)
+yt-dlp>=2026.12           # video: descargar
+matplotlib>=3.11,<4       # experimentos/neural: gráficas
+playwright>=1.65,<2       # pruebas/probar_ventana.py: maneja el Chrome instalado
+
+# Los videos necesitan además ffmpeg en el PATH: winget install Gyan.FFmpeg

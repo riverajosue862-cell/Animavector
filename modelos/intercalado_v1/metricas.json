@@ -1,0 +1,30 @@
+{
+  "mejor_red": "mlp",
+  "mejor_global": "pchip",
+  "rank_global": {
+    "catmull": 0.6243,
+    "akima": 0.5688,
+    "pchip": 0.3968,
+    "mlp": 0.5132,
+    "gru": 0.5741,
+    "suave": 0.664,
+    "lineal": 0.6587
+  },
+  "entrenamiento": {
+    "curvas_entrenamiento": 511,
+    "epocas": 40,
+    "redes": {
+      "mlp": {
+        "segundos": 35.9,
+        "perdida_final": 0.41962,
+        "parametros": 4737
+      },
+      "gru": {
+        "segundos": 233.6,
+        "perdida_final": 0.41895,
+        "parametros": 12161
+      }
+    }
+  },
+  "fecha": "2026-12-19T20:09:33"
+}

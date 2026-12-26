@@ -1,0 +1,340 @@
+{
+  "fuente": "C:/Users/PC/WhiteFoxies/campanas/2026-11-que-es-el-tocho/blender-rig/vistas/hd/frente.png",
+  "tamano_esperado": [
+    637,
+    1062
+  ],
+  "opciones": {
+    "quitar_fondo": true,
+    "resto": false,
+    "repartir": true,
+    "relleno_bajo": 9,
+    "min_px": 1,
+    "detalle_min": 0,
+    "suavizado": 1.1,
+    "escala": 1
+  },
+  "piezas": [
+    {
+      "id": "colas",
+      "nombre": "Colas",
+      "z": 0,
+      "pivote": [
+        318,
+        620
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          38,
+          450,
+          599,
+          1060
+        ]
+      }
+    },
+    {
+      "id": "torso",
+      "nombre": "Torso",
+      "z": 20,
+      "pivote": [
+        318,
+        582
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          179,
+          343,
+          457,
+          631
+        ]
+      }
+    },
+    {
+      "id": "muslo-izq",
+      "nombre": "Muslo izquierdo",
+      "padre": "torso",
+      "z": 23,
+      "pivote": [
+        265,
+        622
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          190,
+          588,
+          323,
+          810
+        ]
+      },
+      "articulacion": {
+        "radio": 12
+      }
+    },
+    {
+      "id": "muslo-der",
+      "nombre": "Muslo derecho",
+      "padre": "torso",
+      "z": 23,
+      "pivote": [
+        372,
+        622
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          312,
+          588,
+          450,
+          810
+        ]
+      },
+      "articulacion": {
+        "radio": 12
+      }
+    },
+    {
+      "id": "pierna-izq",
+      "nombre": "Pierna izquierda",
+      "padre": "muslo-izq",
+      "z": 24,
+      "pivote": [
+        264,
+        790
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          217,
+          758,
+          328,
+          1001
+        ]
+      },
+      "articulacion": {
+        "radio": 11
+      }
+    },
+    {
+      "id": "pierna-der",
+      "nombre": "Pierna derecha",
+      "padre": "muslo-der",
+      "z": 24,
+      "pivote": [
+        374,
+        790
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          312,
+          758,
+          420,
+          1001
+        ]
+      },
+      "articulacion": {
+        "radio": 11
+      }
+    },
+    {
+      "id": "brazo-izq",
+      "nombre": "Brazo izquierdo",
+      "padre": "torso",
+      "z": 30,
+      "pivote": [
+        222,
+        399
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          177,
+          369,
+          255,
+          513
+        ]
+      },
+      "articulacion": {
+        "radio": 8,
+        "color": "#f4fcfe"
+      }
+    },
+    {
+      "id": "brazo-der",
+      "nombre": "Brazo derecho",
+      "padre": "torso",
+      "z": 30,
+      "pivote": [
+        415,
+        399
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          382,
+          369,
+          460,
+          513
+        ]
+      },
+      "articulacion": {
+        "radio": 8,
+        "color": "#f4fcfe"
+      }
+    },
+    {
+      "id": "antebrazo-izq",
+      "nombre": "Antebrazo izquierdo",
+      "padre": "brazo-izq",
+      "z": 31,
+      "pivote": [
+        205,
+        504
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          142,
+          480,
+          238,
+          646
+        ]
+      },
+      "articulacion": {
+        "radio": 10
+      }
+    },
+    {
+      "id": "antebrazo-der",
+      "nombre": "Antebrazo derecho",
+      "padre": "brazo-der",
+      "z": 31,
+      "pivote": [
+        432,
+        504
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          400,
+          480,
+          496,
+          646
+        ]
+      },
+      "articulacion": {
+        "radio": 10
+      }
+    },
+    {
+      "id": "mano-izq",
+      "nombre": "Mano izquierda",
+      "padre": "antebrazo-izq",
+      "z": 32,
+      "pivote": [
+        163,
+        623
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          119,
+          596,
+          188,
+          675
+        ]
+      },
+      "articulacion": {
+        "radio": 12
+      },
+      "variantes": {
+        "puno": [
+          {
+            "color": "#083C47",
+            "d": "M132 618 C130 608 142 603 148 611 L151 616 C155 607 168 610 168 620 L175 625 L173 649 Q158 664 143 653 L134 640 Z"
+          },
+          {
+            "color": "#FFFFFF",
+            "d": "M138 620 C137 614 144 612 148 619 L153 623 C156 614 164 616 164 624 L169 628 L168 645 Q157 655 146 648 L139 637 Z"
+          }
+        ],
+        "senala": [
+          {
+            "color": "#083C47",
+            "d": "M137 632 L139 612 Q141 600 148 606 L150 627 L155 612 Q160 605 165 613 L163 630 L171 619 Q178 616 179 623 L172 646 Q161 659 146 650 Z"
+          },
+          {
+            "color": "#FFFFFF",
+            "d": "M143 633 L145 613 Q146 609 148 613 L151 634 L158 615 Q160 612 161 616 L158 636 L170 623 Q173 622 173 625 L167 643 Q158 652 149 646 Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mano-der",
+      "nombre": "Mano derecha",
+      "padre": "antebrazo-der",
+      "z": 32,
+      "pivote": [
+        478,
+        623
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          448,
+          596,
+          518,
+          675
+        ]
+      },
+      "articulacion": {
+        "radio": 12
+      },
+      "variantes": {
+        "puno": [
+          {
+            "color": "#083C47",
+            "d": "M505 618 C507 608 495 603 489 611 L486 616 C482 607 469 610 469 620 L462 625 L464 649 Q479 664 494 653 L503 640 Z"
+          },
+          {
+            "color": "#FFFFFF",
+            "d": "M499 620 C500 614 493 612 489 619 L484 623 C481 614 473 616 473 624 L468 628 L469 645 Q480 655 491 648 L498 637 Z"
+          }
+        ],
+        "senala": [
+          {
+            "color": "#083C47",
+            "d": "M500 632 L498 612 Q496 600 489 606 L487 627 L482 612 Q477 605 472 613 L474 630 L466 619 Q459 616 458 623 L465 646 Q476 659 491 650 Z"
+          },
+          {
+            "color": "#FFFFFF",
+            "d": "M494 633 L492 613 Q491 609 489 613 L486 634 L479 615 Q477 612 476 616 L479 636 L467 623 Q464 622 464 625 L470 643 Q479 652 488 646 Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cabeza",
+      "nombre": "Cabeza",
+      "padre": "torso",
+      "z": 40,
+      "pivote": [
+        318,
+        349
+      ],
+      "region": {
+        "tipo": "caja",
+        "caja": [
+          160,
+          40,
+          480,
+          376
+        ]
+      }
+    }
+  ]
+}
