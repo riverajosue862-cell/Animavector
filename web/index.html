@@ -15,6 +15,7 @@
     <a href="#vectorizar" data-titulo="Imagen a SVG, PDF, DXF y EPS (Alt+1)">Vectorizar</a>
     <a href="#estudio" data-titulo="Piezas para rig, pixel art, sprites y 3D (Alt+2)">Estudio</a>
     <a href="#personajes" data-titulo="Personajes y sus movimientos (Alt+3)">Personajes</a>
+    <a href="#pixel" data-titulo="Editor de sprites con capas, cuadros y efectos (Alt+4)">Píxel</a>
   </nav>
   <button type="button" id="abrirAyuda" title="Atajos de teclado (?)">Atajos</button>
 </header>
@@ -219,6 +220,127 @@
     <div id="pjEscenario"><p class="ayuda" id="pjPista"></p><div id="pjOcupado"></div></div>
     <div id="pjRes"></div>
     <div id="pjMovs" role="group" aria-label="Movimientos"></div>
+  </div>
+</section>
+<section id="pixel" aria-label="Píxel" hidden>
+  <aside>
+    <div class="scroll">
+      <div class="seg" id="piTabs" role="group" aria-label="Panel">
+        <button type="button" data-t="dibujo">Dibujo</button><button type="button" data-t="archivo">Archivo</button><button type="button" data-t="efectos">Efectos</button><button type="button" data-t="exportar">Exportar</button>
+      </div>
+
+      <div class="pi-panel" data-t="dibujo">
+        <div class="pi-linea pi-colores">
+          <label title="Clic izquierdo"><input type="color" id="piC1"> Color 1</label>
+          <button type="button" id="piCambiarColor" title="Intercambiar (X)" aria-label="Intercambiar colores">⇄</button>
+          <label title="Clic derecho"><input type="color" id="piC2"> Color 2</label>
+        </div>
+        <div class="campo"><label class="t" for="piAlfa">Opacidad del trazo <output id="piAlfaN"></output></label><input type="range" id="piAlfa" min="5" max="255"></div>
+        <div class="campo"><label class="t" for="piPaletas">Paleta <output id="piPaletaN"></output></label><select id="piPaletas"></select>
+          <div class="paleta" id="piPaleta"></div>
+          <div class="ayuda">Clic: color 1. Clic derecho o Mayús+clic: color 2.</div></div>
+        <div class="pi-botones"><button type="button" id="piReemplazar" title="En todas las capas y cuadros">Cambiar el color 1 por el 2</button>
+          <button type="button" id="piAPaleta" title="Cada color pasa al más parecido de la paleta">Pasar el dibujo a esta paleta</button></div>
+        <details><summary>Traer una paleta de Lospec</summary>
+          <div class="pi-linea"><input type="text" id="piLospec" placeholder="sweetie-16" aria-label="Nombre de la paleta en Lospec"><button type="button" id="piLospecIr">Traer</button></div>
+          <p class="ayuda">Escribe el nombre como aparece en lospec.com/palette-list. Se descarga de internet y queda guardada aquí.</p></details>
+        <details><summary>Ver</summary>
+          <label class="check"><input type="checkbox" id="piCuadricula"> Cuadrícula</label>
+          <label class="check"><input type="checkbox" id="piCebolla"> Cuadros vecinos transparentados</label>
+          <label class="pi-linea"><span>Fondo</span><select id="piFondo"><option value="cuadros">Transparencia</option><option value="blanco">Blanco</option><option value="negro">Negro</option></select></label></details>
+      </div>
+
+      <div class="pi-panel" data-t="archivo" hidden>
+        <label class="suelta"><b>Arrastra una imagen o un GIF</b><br>varias imágenes entran como cuadros · también abre proyectos
+          <input type="file" id="piArchivo" accept="image/*,.json" multiple></label>
+        <div class="campo"><span class="t">Lo que abras entra como</span><div class="seg" id="piModo" role="group" aria-label="Lo que abras entra como">
+          <button type="button" data-m="nuevo" class="activo" aria-pressed="true">Dibujo</button><button type="button" data-m="capa" aria-pressed="false">Capa</button><button type="button" data-m="cuadros" aria-pressed="false">Cuadros</button></div></div>
+        <div id="piOrigen" hidden>
+          <div class="pi-origen"><img id="piOrigenImg" alt=""><span class="ayuda" id="piOrigenTxt"></span></div>
+          <details open><summary>Convertir a pixel art</summary>
+            <label class="pi-linea"><span>Colores</span><select id="piConvPaleta"></select></label>
+            <div class="campo" id="piColoresCampo"><label class="t" for="piColores">Cuántos <output id="piColoresN">16</output></label><input type="range" id="piColores" min="2" max="64" value="16"></div>
+            <label class="check"><input type="checkbox" id="piSinFondo"> Quitar el fondo liso</label>
+            <button type="button" class="ancho" id="piConvertir">Convertir</button>
+            <div id="piCand"></div></details>
+          <details><summary>Es una hoja de sprites</summary>
+            <div class="est-dos"><div class="campo"><label class="t" for="piCols">Columnas</label><input type="number" id="piCols" min="1" value="4"></div>
+              <div class="campo"><label class="t" for="piFilas">Filas</label><input type="number" id="piFilas" min="1" value="1"></div></div>
+            <button type="button" class="ancho" id="piCortar">Cortar en cuadros</button></details>
+        </div>
+        <details><summary>Dibujo nuevo</summary>
+          <div class="est-dos"><div class="campo"><label class="t" for="piNuevoW">Ancho</label><input type="number" id="piNuevoW" min="1" max="512" value="32"></div>
+            <div class="campo"><label class="t" for="piNuevoH">Alto</label><input type="number" id="piNuevoH" min="1" max="512" value="32"></div></div>
+          <button type="button" class="ancho" id="piNuevo">Empezar</button></details>
+        <details><summary>Tamaño del lienzo</summary>
+          <div class="est-dos"><div class="campo"><label class="t" for="piW">Ancho</label><input type="number" id="piW" min="1" max="512"></div>
+            <div class="campo"><label class="t" for="piH">Alto</label><input type="number" id="piH" min="1" max="512"></div></div>
+          <label class="pi-linea"><span>El dibujo queda</span><select id="piAncla"><option value="centro">Al centro</option><option value="pies">Abajo, al centro</option></select></label>
+          <button type="button" class="ancho" id="piTalla">Cambiar tamaño</button>
+          <div class="pi-botones"><button type="button" id="piRecortar">Ajustar al dibujo</button><button type="button" id="piDoble">Agrandar ×2</button><button type="button" id="piGirar">Girar 90°</button></div></details>
+        <button type="button" class="ancho pi-aparte" id="piGuardar" title="Ctrl+S">Guardar proyecto</button>
+        <p class="ayuda">El proyecto conserva capas, cuadros y efectos. El trabajo en curso también se guarda solo en este navegador.</p>
+      </div>
+
+      <div class="pi-panel" data-t="efectos" hidden>
+        <div class="campo"><label class="t" for="piFxNuevo"><span>Efectos de <b id="piFxCapa"></b></span></label><select id="piFxNuevo"></select></div>
+        <div id="piFx"></div>
+        <button type="button" class="ancho pi-aparte" id="piFijar" title="Los pinta en la capa y los quita de la lista">Pintar los efectos en la capa</button>
+        <p class="ayuda">Cada efecto trabaja sobre lo que dejó el anterior.</p>
+      </div>
+
+      <div class="pi-panel" data-t="exportar" hidden>
+        <div class="campo"><label class="t" for="piNombre">Nombre</label><input type="text" id="piNombre"></div>
+        <div class="est-dos"><div class="campo"><label class="t" for="piEscala">Tamaño</label><select id="piEscala"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option><option value="4">×4</option><option value="6">×6</option><option value="8">×8</option></select></div>
+          <div class="campo"><label class="t" for="piHojaCols">Columnas de la hoja</label><input type="number" id="piHojaCols" min="0" placeholder="Automático"></div></div>
+        <label class="check"><input type="checkbox" id="piAmpliar" checked> Agrandar el lienzo si un efecto se sale</label>
+        <details open><summary>Animaciones</summary>
+          <p class="ayuda">Ponles nombre a los tramos (caminar, saltar…) y en el juego saldrán como animaciones separadas.</p>
+          <div id="piEtiquetas"></div><button type="button" class="ancho" id="piEtiquetaNueva">Agregar animación</button></details>
+        <details open><summary>Punto de apoyo</summary>
+          <div class="seg" id="piPivotes" role="group" aria-label="Punto de apoyo"><button type="button" data-p="pies">Pies</button><button type="button" data-p="centro">Centro</button><button type="button" data-p="esquina">Esquina</button></div>
+          <div class="est-dos"><div class="campo"><label class="t" for="piPivX">X</label><input type="number" id="piPivX" step="0.5"></div><div class="campo"><label class="t" for="piPivY">Y</label><input type="number" id="piPivY" step="0.5"></div></div>
+          <div class="campo"><label class="t" for="piPpu">Píxeles por unidad (Unity)</label><input type="number" id="piPpu" min="1" value="100"></div></details>
+        <button type="button" class="primario ancho" id="piExportar" title="Ctrl+Enter">Exportar para el juego</button>
+        <div id="piRes"></div>
+        <button type="button" class="ancho pi-aparte" id="piCuadroPng">Descargar solo este cuadro</button>
+      </div>
+    </div>
+  </aside>
+  <div class="trabajo">
+    <div class="barra">
+      <div class="grupo"><button type="button" id="piDeshacer" title="Ctrl+Z">Deshacer</button><button type="button" id="piRehacer" title="Ctrl+Y">Rehacer</button></div>
+      <div class="pi-opc" id="piOpc">
+        <label data-para="lapiz borrador aclarar linea" title="Teclas [ y ]">Grosor <input type="range" id="piTam" min="1" max="32"><output id="piTamN"></output></label>
+        <label class="check" data-para="lapiz" title="Quita los codos de las diagonales con grosor 1"><input type="checkbox" id="piLimpio"> Trazo limpio</label>
+        <label class="check" data-para="cubeta"><input type="checkbox" id="piJuntos"> Solo lo que se toca</label>
+        <label data-para="cubeta">Tolerancia <input type="range" id="piTol" min="0" max="128"><output id="piTolN"></output></label>
+        <label class="check" data-para="rect elipse"><input type="checkbox" id="piLleno"> Relleno</label>
+        <label class="check" data-para="lapiz borrador aclarar linea rect elipse cubeta"><input type="checkbox" id="piEspejoX"> Espejo ↔</label>
+        <label class="check" data-para="lapiz borrador aclarar linea rect elipse cubeta"><input type="checkbox" id="piEspejoY"> Espejo ↕</label>
+        <span class="grupo" data-para="marco mover"><button type="button" id="piVoltX">Voltear ↔</button><button type="button" id="piVoltY">Voltear ↕</button></span>
+      </div>
+      <span class="sep"></span>
+      <div class="grupo"><button type="button" id="piMenos" title="Alejar (−)" aria-label="Alejar">−</button><button type="button" id="piAjustar" title="Ajustar a la ventana (F)"><span id="piZoom"></span></button><button type="button" id="piMas" title="Acercar (+)" aria-label="Acercar">+</button></div>
+    </div>
+    <div class="pi-area">
+      <div id="piHerr" role="group" aria-label="Herramientas"></div>
+      <div class="pi-hueco"><canvas id="piLienzo" tabindex="0" aria-label="Lienzo de píxeles"></canvas><span id="piLugar"></span><div id="piOcupado"></div></div>
+    </div>
+    <div class="pi-tiempo">
+      <div class="barra">
+        <button type="button" id="piTocar" title="Espacio">Reproducir</button><select id="piTramo" aria-label="Qué reproducir" hidden></select>
+        <span id="piCuadroN" class="ayuda"></span>
+        <div class="grupo" role="group" aria-label="Cuadro"><button type="button" id="piCuadroNuevo">+ Cuadro</button><button type="button" id="piCuadroCopia">Duplicar</button><button type="button" id="piCuadroIzq" title="Mover antes" aria-label="Mover el cuadro antes">←</button><button type="button" id="piCuadroDer" title="Mover después" aria-label="Mover el cuadro después">→</button><button type="button" id="piCuadroQuitar" title="Quitar cuadro" aria-label="Quitar cuadro">✕</button></div>
+        <label class="pi-ms">Dura <input type="number" id="piMs" min="10" max="60000" step="10"> ms</label><button type="button" id="piMsTodos" title="Todos los cuadros duran lo mismo que este">A todos</button>
+      </div>
+      <div id="piTiempo" tabindex="-1"></div>
+      <div class="barra pi-capas">
+        <input type="text" id="piCapaNombre" aria-label="Nombre de la capa">
+        <div class="grupo" role="group" aria-label="Capa"><button type="button" id="piCapaNueva">+ Capa</button><button type="button" id="piCapaCopia">Duplicar</button><button type="button" id="piCapaSube" title="Subir capa" aria-label="Subir capa">↑</button><button type="button" id="piCapaBaja" title="Bajar capa" aria-label="Bajar capa">↓</button><button type="button" id="piCapaUnir" title="Unir con la capa de abajo">Unir</button><button type="button" id="piCapaQuitar" title="Quitar capa" aria-label="Quitar capa">✕</button></div>
+        <label class="pi-ms">Opacidad <input type="range" id="piOpacidad" min="0" max="100"><output id="piOpacidadN"></output></label>
+      </div>
+    </div>
   </div>
 </section>
 </main>

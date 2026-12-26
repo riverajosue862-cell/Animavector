@@ -6,12 +6,14 @@ import { ajustar, ajustarPendiente, ponerHerramienta, ponerVista, tamanoReal, zo
 import * as vec from "./vectorizar.js";
 import * as est from "./estudio.js";
 import * as per from "./personajes.js";
+import * as pix from "./pixel.js";
 
 // ------------------------------------------------------------------ secciones
 const SECCIONES = {
   vectorizar: { ...vec, recibir: vec.agregar, principal: () => vec.vectorizar(), entrar: ajustarPendiente },
   estudio: { ...est, entrar: () => {} },
   personajes: { ...per, recibir: () => aviso("Aquí no se sueltan imágenes: ve a Vectorizar o al Estudio.", true) },
+  pixel: { ...pix },
 };
 let seccion = "vectorizar";
 function ponerSeccion(s) {
@@ -45,12 +47,13 @@ document.addEventListener("drop", e => {
 document.addEventListener("paste", e => {
   const fs = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith("image/")).map(i => i.getAsFile());
   if (fs.length) SECCIONES[seccion].recibir(fs);
+  else if (seccion === "pixel" && !escribiendo(e)) pix.pegar();
 });
 
 // ------------------------------------------------------------------ teclado
 const ATAJOS = [
   ["En todas partes", [
-    [["Alt+1", "Alt+2", "Alt+3"], "Ir a Vectorizar, Estudio o Personajes"],
+    [["Alt+1", "Alt+2", "Alt+3", "Alt+4"], "Ir a Vectorizar, Estudio, Personajes o Píxel"],
     [["Ctrl+Enter"], "Botón principal de la sección"],
     [["Esc"], "Cancelar el trabajo en curso"],
     [["?"], "Abrir esta ayuda"],
@@ -62,6 +65,19 @@ const ATAJOS = [
     [["F", "1"], "Ajustar a la ventana o ver al 100 %", { f: ajustar, 1: tamanoReal }],
     [["↑", "↓", "Supr"], "En la lista: cambiar de imagen o quitarla"],
     [["← ↑ ↓ →"], "En el lienzo: moverlo. En la cortina: correrla"],
+  ]],
+  ["Píxel", [
+    [["B", "E", "G"], "Lápiz, borrador o cubeta"],
+    [["L", "R", "O"], "Línea, rectángulo o elipse (con Mayús, recta o cuadrado)"],
+    [["D", "A", "I"], "Degradado con trama, aclarar o tomar color"],
+    [["M", "V"], "Seleccionar o mover"],
+    [["X", "[", "]"], "Intercambiar los colores, más delgado, más grueso"],
+    [["Espacio", ",", "."], "Reproducir, cuadro anterior, cuadro siguiente"],
+    [["F", "+", "−"], "Ajustar a la ventana, acercar y alejar (o la rueda)"],
+    [["Ctrl+Z", "Ctrl+Y"], "Deshacer y rehacer"],
+    [["Ctrl+C", "Ctrl+X", "Ctrl+V"], "Copiar, cortar y pegar lo seleccionado"],
+    [["← ↑ ↓ →", "Supr"], "Mover o borrar lo seleccionado"],
+    [["Ctrl+S"], "Guardar el proyecto"],
   ]],
 ];
 const TECLAS = Object.assign({}, ...ATAJOS.flatMap(([, filas]) => filas.map(f => f[2] || {})));
@@ -78,8 +94,9 @@ ayuda.onclick = e => { if (e.target === ayuda) ayuda.close(); };
 const escribiendo = e => e.target.matches?.("textarea, select, input:not([type=checkbox]):not([type=range]):not([type=file])");
 document.addEventListener("keydown", e => {
   if (e.defaultPrevented || ayuda.open || !E.info) return;
+  if (seccion === "pixel" && !escribiendo(e) && pix.tecla(e, letras.checked)) { e.preventDefault(); return; }
   if (e.repeat && e.key !== "+" && e.key !== "-") return;
-  const n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([123])$/.exec(e.code);
+  const n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([1234])$/.exec(e.code);
   if (n) { e.preventDefault(); location.hash = Object.keys(SECCIONES)[n[1] - 1]; return; }
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.altKey) {
     e.preventDefault();
@@ -98,11 +115,11 @@ document.addEventListener("keydown", e => {
 });
 
 // ------------------------------------------------------------------ inicio
-vec.iniciarVectorizar(); est.iniciarEstudio(); per.iniciarPersonajes();
+vec.iniciarVectorizar(); est.iniciarEstudio(); per.iniciarPersonajes(); pix.iniciarPixel();
 ponerSeccion(location.hash.slice(1));
 try {
   E.info = await (await api("/api/info")).json();
   $("#version").textContent = `v${E.info.version}`;
-  iniciarAjustes();
+  iniciarAjustes(); pix.ponerPaletas();
   SECCIONES[seccion].entrar();
 } catch (e) { aviso(e.message, true); }

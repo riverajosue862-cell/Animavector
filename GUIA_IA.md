@@ -339,9 +339,14 @@ La ventana (`web/`) usa estos mismos endpoints en tres secciones: `/#vectorizar`
 
 ---
 
-**Imagen a pixel art.** `POST /api/pixelar` `{imagen, colores?: 2-64, paleta?: ["#rrggbb"], quitar_fondo?}` → `{candidatos: [{titulo, ancho,
+**Sección Píxel.** `POST /api/pixelar` `{imagen, colores?: 2-64, paleta?: ["#rrggbb"], quitar_fondo?}` → `{candidatos: [{titulo, ancho,
 alto, colores, png_base64}]}`; si la imagen ya era pixel art agrandado, el primero es su rejilla original.
-`GET /api/paleta?lospec=<nombre>` baja una paleta de internet. Desde Python: `pixelar.candidatos(datos)`.
+`POST /api/sprite/exportar` `{nombre, ancho, alto, cuadros, pixeles, duraciones?, etiquetas?: [{nombre, desde, hasta, bucle}],
+pivote?: {x, y}, escala?, columnas?, ppu?}`, con `pixeles` = base64(zlib(RGBA de todos los cuadros seguidos)) → `{id}`; se descarga
+como `sheet, gif, apng, meta` (Unity), `tres` (Godot 4), `json` o `zip`. Los cuadros cuentan desde 0 y el pivote va en píxeles desde
+arriba a la izquierda. `GET /api/paleta?lospec=<nombre>` baja una paleta de internet. Desde Python: `pixelar.candidatos(datos)` y
+`exportar_juego`. Los efectos están en `web/js/efectos.js`: para agregar uno basta con ponerlo en su lista; el panel arma los
+controles con sus `ajustes`.
 
 ## 6. MCP (stdio)
 

@@ -222,7 +222,7 @@ class Ventana(unittest.TestCase):
 
     # ------------------------------------------------------------ secciones
     def test_secciones_con_alt_y_con_la_direccion(self):
-        for tecla, s in (("Alt+2", "estudio"), ("Alt+3", "personajes"), ("Alt+1", "vectorizar")):
+        for tecla, s in (("Alt+2", "estudio"), ("Alt+3", "personajes"), ("Alt+4", "pixel"), ("Alt+1", "vectorizar")):
             self.p.keyboard.press(tecla)
             self.p.wait_for_selector(f"#secciones a[href='#{s}'][aria-current=page]")
             self.assertEqual(self.p.locator("main > section:visible").get_attribute("id"), s)
@@ -262,6 +262,177 @@ class Ventana(unittest.TestCase):
         self.p.wait_for_selector("#anVista img")
         self.p.keyboard.press("Control+Enter")
         self.p.wait_for_selector("#anRes a")
+
+    # ------------------------------------------------------------ píxel
+    def pixel(self):
+        self.abrir("#pixel")
+        self.p.wait_for_selector("#piFxNuevo option[value=contorno]", state="attached")
+        self.p.wait_for_selector("#piTiempo .pi-celda")
+
+    def trazo(self, *puntos, boton="left"):
+        """Arrastra por píxeles del sprite."""
+        x0, y0, z = self.p.evaluate("""async () => { const { P } = await import('/js/pixel.js'), r = document.querySelector('#piLienzo').getBoundingClientRect();
+            return [r.left + P.px, r.top + P.py, P.zoom]; }""")
+        xy = [(x0 + (x + .5) * z, y0 + (y + .5) * z) for x, y in puntos]
+        self.p.mouse.move(*xy[0])
+        self.p.mouse.down(button=boton)
+        for q in xy[1:]:
+            self.p.mouse.move(*q, steps=3)
+        self.p.mouse.up(button=boton)
+
+    def doc(self, que):
+        """`que` = expresión de JS con P (estado del editor), d (documento) y celda (RGBA de la capa y el cuadro elegidos)."""
+        return self.p.evaluate("async q => { const { P } = await import('/js/pixel.js'); return new Function('P', 'd', 'celda', `return ${q}`)"
+                               "(P, P.doc, P.doc.cuadros[P.cuadro].celdas[P.capa]); }", que)
+
+    def pintados(self):
+        return self.doc("celda.filter((v, i) => i % 4 === 3 && v).length")
+
+    def subir_pixel(self, nombre, im, **como):
+        buf = io.BytesIO()
+        im.save(buf, nombre.rsplit(".")[-1].upper(), **como)
+        self.p.set_input_files("#piArchivo", {"name": nombre, "mimeType": f"image/{nombre.rsplit('.')[-1]}", "buffer": buf.getvalue()})
+
+    def test_pixel_dibuja_deshace_y_exporta(self):
+        self.pixel()
+        self.trazo((2, 2), (9, 2))
+        self.assertEqual(self.pintados(), 8)
+        self.p.keyboard.press("Control+z")
+        self.assertEqual(self.pintados(), 0)
+        self.p.keyboard.press("Control+y")
+        self.assertEqual(self.pintados(), 8)
+        self.p.keyboard.press("r")
+        self.trazo((4, 6), (13, 15))
+        self.assertEqual(self.pintados(), 8 + 36)
+        self.p.keyboard.press("g")
+        self.trazo((8, 10))
+        self.assertEqual(self.pintados(), 8 + 100)
+        self.p.keyboard.press("m")
+        self.trazo((4, 6), (13, 15))
+        for t in ["ArrowUp"] * 5 + ["ArrowDown"] * 6:              # pasa por encima de la línea y al irse no se la lleva
+            self.p.keyboard.press(t)
+        self.assertEqual(self.pintados(), 108)
+        self.p.keyboard.press("Control+c")
+        self.p.keyboard.press("Delete")
+        self.assertEqual(self.pintados(), 8)
+        self.p.keyboard.press("Control+v")
+        self.assertEqual(self.pintados(), 108)
+        self.p.keyboard.press("Delete")
+        self.p.keyboard.press("Escape")
+        self.p.click("#piCuadroCopia")
+        self.p.keyboard.press("e")
+        self.trazo((2, 2), (5, 2))
+        self.assertEqual(self.doc("d.cuadros.map(c => Object.values(c.celdas)[0].filter((v, i) => i % 4 === 3 && v).length)"), [8, 4])
+        self.p.click("#piTabs [data-t=efectos]")
+        self.p.select_option("#piFxNuevo", "contorno")
+        self.p.click("#piTabs [data-t=exportar]")
+        self.p.fill("#piNombre", "Raya")
+        self.p.click("#piEtiquetaNueva")
+        self.p.click("#piExportar")
+        with self.p.expect_download() as d:
+            self.p.click("#piRes a:has-text('ZIP')")
+        z = zipfile.ZipFile(d.value.path())
+        self.assertLessEqual({"Raya.png", "Raya.png.meta", "Raya.tres", "Raya.gif"}, set(z.namelist()))
+        self.assertIn(b'&"animacion1"', z.read("Raya.tres"))
+        con_contorno = Image.open(io.BytesIO(z.read("cuadros/Raya_00.png"))).convert("RGBA").getchannel("A")
+        self.assertGreater(sum(con_contorno.histogram()[1:]), 8)
+
+    def test_pixel_convierte_corta_y_anima(self):
+        self.pixel()
+        self.p.click("#piTabs [data-t=archivo]")
+        im, cols = Image.new("RGBA", (12, 12)), [(20, 30, 40, 255), (240, 90, 60, 255), (57, 213, 210, 255)]
+        for i in range(12):
+            for j in range(12):
+                im.putpixel((i, j), cols[(i * j + i + j * j) % 3])
+        self.subir_pixel("ia.png", im.resize((768, 768), Image.NEAREST))
+        self.p.wait_for_selector("#piCand button.activo")
+        self.p.wait_for_function("document.querySelector('#piLugar').textContent.startsWith('12 × 12')")
+        self.assertEqual(self.doc("[...celda]"), list(im.tobytes()))
+        self.subir_pixel("hoja.png", im.resize((48, 16), Image.NEAREST))
+        self.p.wait_for_function("document.querySelector('#piOrigenTxt').textContent.includes('48 × 16')")
+        self.p.click("#piOrigen summary:has-text('hoja de sprites')")
+        self.p.fill("#piCols", "3")
+        self.p.click("#piCortar")
+        self.assertEqual(self.doc("[d.w, d.h, d.cuadros.length]"), [16, 16, 3])
+        cuadros = [Image.new("RGB", (20, 20), c) for c in ("red", "lime", "blue", "white")]
+        self.subir_pixel("a.gif", cuadros[0], save_all=True, append_images=cuadros[1:], duration=80)
+        self.p.wait_for_function("document.querySelectorAll('#piTiempo .pi-cuadro').length === 4")
+        self.assertEqual(self.doc("d.cuadros.map(c => c.ms)"), [80] * 4)
+        self.p.click("#piTocar")
+        self.p.wait_for_function("document.querySelector('#piTiempo .pi-cuadro.activo').dataset.c === '2'")
+        self.p.click("#piTocar")
+        # el trabajo sigue ahí al volver a abrir la ventana
+        self.p.wait_for_function("""(localStorage.getItem('pixel') || '').includes('"w":20')""")
+        self.p.reload()
+        self.p.wait_for_function("document.querySelectorAll('#piTiempo .pi-cuadro').length === 4")
+        self.assertEqual(self.doc("d.w"), 20)
+
+    def test_pixel_todos_los_efectos_en_el_panel(self):
+        self.pixel()
+        self.p.keyboard.press("o")
+        self.p.check("#piLleno")
+        self.trazo((8, 8), (20, 22))
+        self.p.click("#piCuadroCopia")
+        self.p.click("#piCuadroCopia")
+        self.p.click("#piTabs [data-t=efectos]")
+        ids = self.p.eval_on_selector_all("#piFxNuevo option", "os => os.map(o => o.value).filter(Boolean)")
+        self.assertEqual(len(ids), 23)
+        for i in ids:
+            with self.subTest(i):
+                self.p.select_option("#piFxNuevo", i)
+                self.assertEqual(self.doc("d.capas[0].efectos.map(e => e.tipo)"), [i])
+                antes = self.doc("d.capas[0].efectos[0].valores")
+                r = self.p.locator("#piFx input[type=range]").first
+                if r.count():
+                    clave, v = r.get_attribute("data-ajuste"), r.input_value()
+                    r.focus()
+                    self.p.keyboard.press("ArrowLeft" if v == r.get_attribute("max") else "ArrowRight")
+                    ahora = self.doc("d.capas[0].efectos[0].valores")
+                    self.assertEqual([k for k in antes if antes[k] != ahora[k]], [clave])
+                    self.assertEqual(self.p.evaluate("document.activeElement.dataset.ajuste"), clave)
+                    self.assertEqual(self.p.input_value(f"#piFx input[type=number][data-ajuste={clave}]"), r.input_value())
+                self.p.click("#piFx [data-a=quita]")
+                self.assertEqual(self.doc("d.capas[0].efectos.length"), 0)
+
+    def test_pixel_orden_rango_y_tipos_de_control(self):
+        self.pixel()
+        self.trazo((8, 8), (20, 8))
+        self.p.click("#piCuadroCopia")
+        self.p.click("#piTabs [data-t=efectos]")
+        self.p.select_option("#piFxNuevo", "contorno")
+        self.p.select_option("#piFxNuevo", "sombra")
+        fx = lambda js: self.doc(f"d.capas[0].efectos{js}")
+        self.p.click("#piFx [data-i='1'] [data-a=sube]")
+        self.assertEqual(fx(".map(e => e.tipo)"), ["sombra", "contorno"])
+        self.p.select_option("#piFx [data-i='1'] select", "dentro")
+        self.p.check("#piFx [data-i='1'] [data-ajuste=esquinas]")
+        self.p.fill("#piFx [data-i='1'] input[type=color]", "#ff0000")
+        self.assertEqual(fx("[1].valores"), {"color": "#ff0000", "grosor": 1, "lado": "dentro", "esquinas": True})
+        self.p.fill("#piFx [data-i='0'] input[type=number][data-ajuste=dx]", "999")           # se queda en el tope
+        self.p.keyboard.press("Tab")
+        self.assertEqual(fx("[0].valores.dx"), 32)
+        self.p.fill("#piFx [data-i='0'] [data-campo=desde]", "2")
+        self.p.keyboard.press("Tab")
+        self.p.fill("#piFx [data-i='0'] [data-campo=hasta]", "1")                             # antes del primero: no se acepta
+        self.p.keyboard.press("Tab")
+        self.assertEqual(fx("[0].desde"), 1)
+        self.assertIsNone(fx("[0].hasta"))
+        self.p.uncheck("#piFx [data-i='0'] [data-campo=activo]")
+        self.assertFalse(fx("[0].activo"))
+        self.p.keyboard.press("Control+z")
+        self.assertTrue(fx("[0].activo"))
+        self.p.click("#piFijar")
+        self.assertEqual(fx(".length"), 0)
+
+    def test_personaje_se_edita_en_pixel(self):
+        self.abrir("#personajes")
+        self.p.click("#pjMovs .mov:not([disabled])")
+        self.p.wait_for_selector("#pjPixel", timeout=60000)
+        n = int(self.p.inner_text("#pjRes p").split()[0])
+        self.p.click("#pjPixel")
+        self.p.wait_for_selector("#pixel:not([hidden])")
+        self.assertEqual(self.doc("[d.w, d.h, d.cuadros.length]"), [64, 64, n])
+        self.assertGreater(self.pintados(), 200)
 
     # ------------------------------------------------------------ personajes
     def test_personaje_se_mueve_y_se_descarga(self):

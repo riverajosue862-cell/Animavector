@@ -1,5 +1,6 @@
 // Sección Personajes: elegir personaje, verlo moverse y descargar el clip.
 import { $, $$, api, aviso, descargarEnlaces, enlace, esc, marcarGrupo } from "./util.js";
+import { abrirHoja } from "./pixel.js";
 import { Cancelado, crearVelo, trabajo } from "./trabajos.js";
 
 const CATEGORIAS = { basico: "Básicos", carrera: "Carrera", salto: "Salto", pase: "Pase", recepcion: "Recepción",
@@ -115,10 +116,14 @@ function pintarEscenario() {
   if (!r) { res.innerHTML = ""; return; }
   const fuera = r.validacion?.cuadros_recortados_por_el_lienzo.length ?? 0;
   res.innerHTML = `
-    <div class="est-fila">${enlace(r.id, "zip", "ZIP completo")}${enlace(r.id, "gif", "GIF")}${enlace(r.id, "apng", "APNG")}${enlace(r.id, "sheet", "Hoja PNG")}${sp ? enlace(r.id, "nativa8", "Hoja original") : enlace(r.id, "gif8", "GIF 8 bits") + enlace(r.id, "sheet8", "Hoja 8 bits")}${enlace(r.id, "json", "anim.json")}</div>
+    <div class="est-fila">${enlace(r.id, "zip", "ZIP completo")}${enlace(r.id, "gif", "GIF")}${enlace(r.id, "apng", "APNG")}${enlace(r.id, "sheet", "Hoja PNG")}${sp ? enlace(r.id, "nativa8", "Hoja original") : enlace(r.id, "gif8", "GIF 8 bits") + enlace(r.id, "sheet8", "Hoja 8 bits")}${enlace(r.id, "json", "anim.json")}<button type="button" id="pjPixel">Editar en Píxel</button></div>
     <p class="ayuda">${r.cuadros} cuadro${r.cuadros === 1 ? "" : "s"} · ${sp ? `${r.ms} ms por cuadro` : `${r.fps} fps`} · ${r.duracion} s · generado en ${r.segundos} s.
       El ZIP trae también cada cuadro en PNG${sp ? "" : " y SVG"}.</p>
     ${fuera ? `<p class="ayuda alerta">El dibujo toca la orilla del lienzo en ${fuera} de ${r.cuadros} cuadros: puede salir recortado.</p>` : ""}`;
+  $("#pjPixel").onclick = async () => {
+    try { await abrirHoja(r.hoja_8bit.url, r.cuadros, r.hoja_8bit.columnas, r.ms ?? Math.round(1000 / r.fps), r.nombre, r.hoja_8bit.ancho); location.hash = "pixel"; }
+    catch { aviso("El servidor ya no guarda ese clip: vuelve a elegir el movimiento.", true); }
+  };
 }
 function pintarTodo() { pintarLista(); pintarRevision(); pintarMovimientos(); pintarEscenario(); }
 

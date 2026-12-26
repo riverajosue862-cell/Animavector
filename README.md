@@ -11,6 +11,8 @@ Convierte imágenes en vectores y anima personajes, en tu propia computadora: si
   saca un modelo 3D sencillo (GLB, OBJ, STL).
 - **Personajes:** 21 movimientos listos (esquives, carrera, salto, pase, recepción…) para Kitzu, el robot de ejemplo o un personaje
   tuyo. Salen en GIF, APNG, hoja de sprites, SVG y versión de 8 bits.
+- **Píxel:** editor de pixel art con capas, cuadros y paletas. Convierte imágenes a pixel art, aplica 23 efectos que se pueden quitar
+  cuando quieras (contorno, sombra, resplandor, estela, estallar…) y exporta para Unity, Godot 4 o JSON como el de Aseprite.
 
 Se usa desde una ventana en el navegador, desde la terminal o conectado a un asistente por MCP.
 

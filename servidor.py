@@ -24,6 +24,7 @@ API (JSON; las imágenes viajan en base64 sin prefijo data:):
   GET  /api/personaje/dibujo?id=..                                         -> SVG del personaje en reposo (PNG si es de sprites)
   POST /api/personaje/animar {personaje, movimiento, escala?, alto_px?, interpolacion?} -> clip con GIF, hoja, 8 bits y ZIP
   POST /api/pixelar      {imagen, colores?, paleta?, quitar_fondo?}        -> versiones en pixel art para elegir
+  POST /api/sprite/exportar {nombre, ancho, alto, cuadros, pixeles, duraciones, etiquetas, pivote, escala, ppu} -> hoja, GIF, Unity, Godot y ZIP
   GET  /api/paleta?lospec=..                                               -> paleta pública de lospec.com
   GET  /api/avance?id=..                                                   -> {estado, texto, hecho, total} de un trabajo
 
@@ -49,6 +50,7 @@ import urllib.request
 import uuid
 import webbrowser
 import zipfile
+import zlib
 from collections import OrderedDict
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -59,7 +61,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ))
-from vectorizador import (__version__, animacion, autoajuste, avance, coreografia, creativo, limites, medir,  # noqa: E402
+from vectorizador import (__version__, animacion, autoajuste, avance, coreografia, creativo, exportar_juego, limites, medir,  # noqa: E402
                           modelo3d, motor, personajes, personajes_sprites, piezas, pixelar, pixelart, sprites8bit)
 
 WEB = RAIZ / "web"
@@ -516,7 +518,9 @@ def personaje_animar_api(pedido: dict) -> dict:
             "hoja_8bit": {"url": f"/api/exportar?id={rid}&formato=nativa8&ver=1", "columnas": 8}}
 
 
-# ------------------------------------------------------------------ imagen a pixel art
+# ------------------------------------------------------------------ editor Píxel
+MAX_LADO_SPRITE = 1024
+
 
 def pixelar_api(pedido: dict) -> dict:
     datos = _b64_imagen(pedido)
@@ -525,6 +529,77 @@ def pixelar_api(pedido: dict) -> dict:
                                quitar_fondo=pedido.get("quitar_fondo") is True)
     return {"candidatos": [{**{k: v for k, v in c.items() if k != "png"},
                             "png_base64": base64.b64encode(c["png"]).decode("ascii")} for c in r]}
+
+
+def _cuadros_crudos(pedido: dict) -> tuple[list[Image.Image], int, int]:
+    """`pixeles` = base64 de los RGBA de todos los cuadros seguidos, comprimidos con deflate (zlib): sin pérdida ni PNG intermedio."""
+    w, h = (int(_entre(pedido, k, 0, 1, MAX_LADO_SPRITE)) for k in ("ancho", "alto"))
+    n = int(_entre(pedido, "cuadros", 1, 1, limites.MAX_CUADROS))
+    limites.revisar_salida(w, h, n)
+    total = w * h * 4 * n
+    d = zlib.decompressobj()
+    try:
+        crudo = d.decompress(base64.b64decode(str(pedido.get("pixeles") or "")), total + 1)
+    except (zlib.error, ValueError):
+        crudo = b""
+    if len(crudo) != total:
+        raise ValueError("Los píxeles que llegaron no corresponden al tamaño y al número de cuadros.")
+    paso = w * h * 4
+    return [Image.frombytes("RGBA", (w, h), crudo[i * paso:(i + 1) * paso]) for i in range(n)], w, h
+
+
+def _etiquetas(pedido: dict, cuadros: int) -> list[dict]:
+    r, vistos = [], set()
+    for e in pedido.get("etiquetas") or []:
+        nombre = _nombre_base(str(e.get("nombre") or "animacion"))
+        desde, hasta = sorted((int(_entre(e, "desde", 0, 0, cuadros - 1)), int(_entre(e, "hasta", 0, 0, cuadros - 1))))
+        if nombre in vistos:
+            raise ValueError(f"Hay dos animaciones llamadas '{nombre}': cámbiale el nombre a una.")
+        vistos.add(nombre)
+        r.append({"nombre": nombre, "desde": desde, "hasta": hasta, "bucle": e.get("bucle") is not False})
+    return r
+
+
+def sprite_exportar_api(pedido: dict) -> dict:
+    nombre = _nombre_base(pedido.get("nombre") or "sprite")
+    escala = int(_entre(pedido, "escala", 1, 1, 32))
+    with _Turno():
+        cuadros, w, h = _cuadros_crudos(pedido)
+        n = len(cuadros)
+        ms = [int(m) if isinstance(m, (int, float)) and 10 <= m <= 60000 else 100 for m in pedido.get("duraciones") or []]
+        ms = (ms + [100] * n)[:n]
+        etiquetas = _etiquetas(pedido, n)
+        piv = pedido.get("pivote") or {}
+        pivote = (_entre(piv, "x", w / 2, -w, 2 * w) / w, 1 - _entre(piv, "y", h / 2, -h, 2 * h) / h)
+        limites.revisar_salida(w * escala, h * escala, n)
+        if escala > 1:
+            cuadros = [c.resize((w * escala, h * escala), Image.NEAREST) for c in cuadros]
+        avance.marcar("Armando la hoja")
+        hoja, meta = pixelart.sprite_sheet(cuadros, int(_entre(pedido, "columnas", 0, 0, n)) or None)
+        nombres = exportar_juego.nombres_de_cuadros(nombre, etiquetas, n)
+        buf = io.BytesIO()
+        hoja.save(buf, "PNG")
+        img, celdas = f"{nombre}.png", meta["celdas"]
+        archivos = {
+            "sheet": buf.getvalue(), "gif": pixelart.png_gif(cuadros, ms), "apng": pixelart.png_apng(cuadros, ms),
+            "meta": exportar_juego.unity(nombre, hoja.size, celdas, nombres, pivote,
+                                              _entre(pedido, "ppu", 100, 1, 10000)).encode("utf-8"),
+            "tres": exportar_juego.godot(img, celdas, ms, etiquetas).encode("utf-8"),
+            "json": exportar_juego.hoja_json(img, hoja.size, celdas, nombres, ms, etiquetas).encode("utf-8")}
+        avance.marcar("Armando el ZIP")
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for ruta, k in ((img, "sheet"), (f"{img}.meta", "meta"), (f"{nombre}.tres", "tres"), (f"{nombre}.json", "json"),
+                            (f"{nombre}.gif", "gif"), (f"{nombre}.apng", "apng")):
+                z.writestr(ruta, archivos[k])
+            for i, c in enumerate(cuadros):
+                b = io.BytesIO()
+                c.save(b, "PNG")
+                z.writestr(f"cuadros/{nombre}_{i:02d}.png", b.getvalue())
+        archivos["zip"] = buf.getvalue()
+    rid = _guardar({"tipo": "sprite", "nombre": nombre, "archivos": archivos})
+    return {"id": rid, "nombre": nombre, "tipo": "sprite", "cuadros": n, "ancho": w * escala, "alto": h * escala,
+            "hoja": {"ancho": hoja.width, "alto": hoja.height, "columnas": meta["columnas"], "filas": meta["filas"]}}
 
 
 def paleta_lospec(slug: str) -> dict:
@@ -905,6 +980,8 @@ class Manejador(BaseHTTPRequestHandler):
             self._json(200, personaje_animar_api(pedido))
         elif ruta == "/api/pixelar":
             self._json(200, pixelar_api(pedido))
+        elif ruta == "/api/sprite/exportar":
+            self._json(200, sprite_exportar_api(pedido))
         elif ruta == "/api/zip":
             formatos = [f for f in (pedido.get("formatos") or ["svg"]) if f in TIPOS]
             with _exportes:
